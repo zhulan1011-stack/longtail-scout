@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-label="LongTail Scout verdict ledger: SOL 10 RESEARCH, JUP 22 RESEARCH, BONK 29 WATCH, USDC 32 WATCH">
+<title>LongTail Scout verdict ledger: SOL 10 RESEARCH, JUP 22 RESEARCH, BONK 29 WATCH, USDC 32 WATCH</title><desc>Vector recreation from captured live memos, real CoinGecko data 11 Dec 2026, snapshot not current prices.</desc>
+<rect width="1200" height="680" fill="#e9ede4"/>
+<rect x="40" y="40" width="1120" height="600" fill="#f6f7f1" stroke="#1d2b23" stroke-width="2"/>
+<text x="70" y="105" font-family="Georgia,'Times New Roman',serif" font-size="40" fill="#1d2b23" font-weight="bold">LongTail Scout — verdict ledger</text>
+<text x="70" y="142" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#5a685e">Safest-first · risk 0–100, lower is safer · every figure cites its endpoint</text>
+<line x1="70" y1="165" x2="1130" y2="165" stroke="#1d2b23" stroke-width="3"/>
+<line x1="70" y1="172" x2="1130" y2="172" stroke="#1d2b23" stroke-width="1"/>
+<text x="70" y="222" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#5a685e" font-weight="bold" letter-spacing="1">TOKEN</text>
+<text x="520" y="222" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#5a685e" font-weight="bold" letter-spacing="1">PRICE</text>
+<text x="760" y="222" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#5a685e" font-weight="bold" letter-spacing="1">VERDICT</text>
+<text x="1010" y="222" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#5a685e" font-weight="bold" letter-spacing="1">RISK</text>
+<line x1="70" y1="235" x2="1130" y2="235" stroke="#c8cec2"/>
+<text x="70" y="267" font-family="Helvetica,Arial,sans-serif" font-size="30" fill="#1d2b23" font-weight="bold">SOL</text>
+<text x="185" y="265" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#5a685e">Wrapped SOL</text>
+<text x="520" y="265" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" fill="#1d2b23">$58.07</text>
+<rect x="760" y="237" width="142" height="38" rx="4" fill="none" stroke="#17663f" stroke-width="2"/>
+<text x="771" y="264" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#17663f" font-weight="bold">RESEARCH</text>
+<text x="1010" y="267" font-family="Helvetica,Arial,sans-serif" font-size="32" fill="#17663f" font-weight="bold">10</text>
+<text x="1054" y="261" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#5a685e">/100</text>
+<line x1="70" y1="307" x2="1130" y2="307" stroke="#c8cec2"/>
+<text x="70" y="339" font-family="Helvetica,Arial,sans-serif" font-size="30" fill="#1d2b23" font-weight="bold">JUP</text>
+<text x="185" y="337" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#5a685e">Jupiter</text>
+<text x="520" y="337" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" fill="#1d2b23">$0.1942</text>
+<rect x="760" y="309" width="142" height="38" rx="4" fill="none" stroke="#17663f" stroke-width="2"/>
+<text x="771" y="336" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#17663f" font-weight="bold">RESEARCH</text>
+<text x="1010" y="339" font-family="Helvetica,Arial,sans-serif" font-size="32" fill="#17663f" font-weight="bold">22</text>
+<text x="1054" y="333" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#5a685e">/100</text>
+<line x1="70" y1="379" x2="1130" y2="379" stroke="#c8cec2"/>
+<text x="70" y="411" font-family="Helvetica,Arial,sans-serif" font-size="30" fill="#1d2b23" font-weight="bold">Bonk</text>
+<text x="185" y="409" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#5a685e">Bonk</text>
+<text x="520" y="409" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" fill="#1d2b23">$0.000001871</text>
+<rect x="760" y="381" width="97" height="38" rx="4" fill="none" stroke="#8a5d0e" stroke-width="2"/>
+<text x="771" y="408" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#8a5d0e" font-weight="bold">WATCH</text>
+<text x="1010" y="411" font-family="Helvetica,Arial,sans-serif" font-size="32" fill="#8a5d0e" font-weight="bold">29</text>
+<text x="1054" y="405" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#5a685e">/100</text>
+<line x1="70" y1="451" x2="1130" y2="451" stroke="#c8cec2"/>
+<text x="70" y="483" font-family="Helvetica,Arial,sans-serif" font-size="30" fill="#1d2b23" font-weight="bold">USDC</text>
+<text x="185" y="481" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#5a685e">USD Coin</text>
+<text x="520" y="481" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" fill="#1d2b23">$1.00</text>
+<rect x="760" y="453" width="97" height="38" rx="4" fill="none" stroke="#8a5d0e" stroke-width="2"/>
+<text x="771" y="480" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#8a5d0e" font-weight="bold">WATCH</text>
+<text x="1010" y="483" font-family="Helvetica,Arial,sans-serif" font-size="32" fill="#8a5d0e" font-weight="bold">32</text>
+<text x="1054" y="477" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#5a685e">/100</text>
+<text x="70" y="578" font-family="Helvetica,Arial,sans-serif" font-size="19" fill="#5a685e">Real CoinGecko data captured 11 Dec 2026 (examples/live-*.json) — snapshot, not current prices.</text>
+<text x="70" y="606" font-family="Helvetica,Arial,sans-serif" font-size="19" fill="#5a685e">SVG vector recreation of the ledger sheet; PNG original kept locally as provenance. Data: CoinGecko API.</text>
+</svg>

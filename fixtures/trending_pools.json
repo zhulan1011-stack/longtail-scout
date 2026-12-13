@@ -1,0 +1,60 @@
+{
+ "data": [
+  {
+   "type": "pool",
+   "attributes": {
+    "fdv_usd": "90000000",
+    "reserve_in_usd": "5000000"
+   }
+  },
+  {
+   "type": "pool",
+   "attributes": {
+    "fdv_usd": "45000000",
+    "reserve_in_usd": "3600000"
+   }
+  },
+  {
+   "type": "pool",
+   "attributes": {
+    "fdv_usd": "120000000",
+    "reserve_in_usd": "8000000"
+   }
+  },
+  {
+   "type": "pool",
+   "attributes": {
+    "fdv_usd": "20000000",
+    "reserve_in_usd": "2200000"
+   }
+  },
+  {
+   "type": "pool",
+   "attributes": {
+    "fdv_usd": "65000000",
+    "reserve_in_usd": "3900000"
+   }
+  },
+  {
+   "type": "pool",
+   "attributes": {
+    "fdv_usd": "30000000",
+    "reserve_in_usd": "3000000"
+   }
+  },
+  {
+   "type": "pool",
+   "attributes": {
+    "fdv_usd": "150000000",
+    "reserve_in_usd": "7500000"
+   }
+  },
+  {
+   "type": "pool",
+   "attributes": {
+    "fdv_usd": "12000000",
+    "reserve_in_usd": "1500000"
+   }
+  }
+ ]
+}

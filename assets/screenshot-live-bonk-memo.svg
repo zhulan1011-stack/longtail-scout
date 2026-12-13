@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" role="img" aria-label="Live BONK memo: WATCH 29/100, itemised checks, Verified on-chain AGREE">
+<title>Live BONK memo: WATCH 29/100, itemised checks, Verified on-chain AGREE</title><desc>Vector recreation from examples/live-bonk-rpc-2026-12-12.md, real CoinGecko and Solana RPC data captured 12 Dec 2026.</desc>
+<rect width="1200" height="820" fill="#e9ede4"/>
+<rect x="40" y="40" width="1120" height="740" fill="#f6f7f1" stroke="#1d2b23" stroke-width="2"/>
+<text x="70" y="105" font-family="Georgia,'Times New Roman',serif" font-size="40" fill="#1d2b23" font-weight="bold">Bonk (BONK) — WATCH</text>
+<text x="70" y="142" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#5a685e">Risk 29/100 · itemised checks · live 12 Dec 2026</text>
+<line x1="70" y1="168" x2="1130" y2="168" stroke="#1d2b23" stroke-width="3"/>
+<line x1="70" y1="175" x2="1130" y2="175" stroke="#1d2b23" stroke-width="1"/>
+<text x="70" y="222" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#17663f" font-weight="bold">PASS</text>
+<text x="210" y="222" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#1d2b23">Mint authority</text>
+<text x="1075" y="222" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" fill="#17663f" text-anchor="end">+0</text>
+<text x="70" y="264" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#17663f" font-weight="bold">PASS</text>
+<text x="210" y="264" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#1d2b23">Freeze authority</text>
+<text x="1075" y="264" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" fill="#17663f" text-anchor="end">+0</text>
+<text x="70" y="306" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#17663f" font-weight="bold">PASS</text>
+<text x="210" y="306" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#1d2b23">On-chain authority verification</text>
+<text x="1075" y="306" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" fill="#17663f" text-anchor="end">+0</text>
+<text x="70" y="348" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#5a685e" font-weight="bold">UNKNOWN</text>
+<text x="210" y="348" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#1d2b23">Honeypot flag</text>
+<text x="1075" y="348" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" fill="#5a685e" text-anchor="end">+0</text>
+<text x="70" y="390" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#17663f" font-weight="bold">PASS</text>
+<text x="210" y="390" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#1d2b23">Developer holding</text>
+<text x="1075" y="390" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" fill="#17663f" text-anchor="end">+0</text>
+<text x="70" y="432" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#8a5d0e" font-weight="bold">WARN</text>
+<text x="210" y="432" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#1d2b23">Liquidity vs FDV</text>
+<text x="1075" y="432" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" fill="#8a5d0e" text-anchor="end">+12</text>
+<text x="70" y="474" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#17663f" font-weight="bold">PASS</text>
+<text x="210" y="474" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#1d2b23">Volume / liquidity (24h)</text>
+<text x="1075" y="474" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" fill="#17663f" text-anchor="end">+0</text>
+<text x="70" y="516" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#8a5d0e" font-weight="bold">WARN</text>
+<text x="210" y="516" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#1d2b23">GT Score band</text>
+<text x="1075" y="516" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" fill="#8a5d0e" text-anchor="end">+7</text>
+<text x="70" y="558" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#8a5d0e" font-weight="bold">WARN</text>
+<text x="210" y="558" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#1d2b23">Top-10 holder concentration</text>
+<text x="1075" y="558" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" fill="#8a5d0e" text-anchor="end">+10</text>
+<rect x="70" y="614" width="1060" height="92" fill="none" stroke="#17663f" stroke-width="2"/>
+<text x="92" y="652" font-family="Helvetica,Arial,sans-serif" font-size="25" fill="#17663f" font-weight="bold">Verified on-chain: AGREE · SPL Token · slot 480500936</text>
+<text x="92" y="686" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#5a685e">Solana RPC getAccountInfo confirms CoinGecko authority flags</text>
+<text x="70" y="746" font-family="Helvetica,Arial,sans-serif" font-size="19" fill="#5a685e">Source: examples/live-bonk-rpc-2026-12-12.md — real CoinGecko + Solana RPC, 12 Dec 2026.</text>
+<text x="70" y="774" font-family="Helvetica,Arial,sans-serif" font-size="19" fill="#5a685e">SVG vector recreation of the memo sheet; PNG original kept locally as provenance.</text>
+</svg>

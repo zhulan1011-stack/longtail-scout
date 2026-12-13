@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LongTail Scout: Solana Token Due-Diligence Agent</title>
+<meta name="description" content="Paste a Solana mint. Get a grounded due-diligence memo: structural risk checks, calibrated FDV comparables, and every figure cited to its CoinGecko endpoint and field.">
+<meta name="theme-color" content="#e9ede4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f6f7f1'/%3E%3Cg fill='%2317663f'%3E%3Crect x='12' y='18' width='5' height='28' rx='1.5'/%3E%3Crect x='20' y='26' width='5' height='20' rx='1.5' opacity='.75'/%3E%3Crect x='28' y='33' width='5' height='13' rx='1.5' opacity='.5'/%3E%3C/g%3E%3Cpath d='M36 43 C42 43 44 40 48 38' stroke='%2317663f' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='37' r='6.5' fill='none' stroke='%231d2b23' stroke-width='2.5'/%3E%3Ccircle cx='50' cy='37' r='2' fill='%231d2b23'/%3E%3C/svg%3E">
+<style>
+/* Hallmark · genre: modern-minimal (app screen) · direction: research ledger, light sage paper, pine ink, serif memo heads, sharp 3px rules, verdict as field-report stamp. Distinct from 777DICE casino identity by design. */
+/* critique: prior dark near-black + acid-mint accent was a generated default and read as casino-adjacent; ledger light mode is the correction. */
+:root{
+ --bg:#e9ede4;--panel:#f6f7f1;--panel2:#eef1e8;--inset:#e2e7da;
+ --line:#c3cdbb;--line2:#9fb09a;--text:#1d2b23;--muted:#4d5d52;--faint:#68776c;
+ --accent:#17663f;--accent-ink:#f2f6ef;--ochre:#8a5d0e;--red:#a8322a;--unknown:#565b8f;--accent-tint:rgba(23,102,63,.09);--accent-line:rgba(23,102,63,.48);--ochre-tint:rgba(138,93,14,.09);--ochre-line:rgba(138,93,14,.46);--red-tint:rgba(168,50,42,.09);--red-line:rgba(168,50,42,.46);--unknown-tint:rgba(86,91,143,.10);--unknown-line:rgba(86,91,143,.42);
+ --r:3px;--display:Charter,'Bitstream Charter','Sitka Text',Georgia,serif;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.5;font-size:15px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.num,.stat .v,.score-chip,td.n{font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:var(--panel2);padding:8px 14px;z-index:99}
+/* app bar */
+header.nav{position:sticky;top:0;z-index:50;background:var(--panel);border-bottom:3px double var(--line2)}
+.nav-in{display:flex;align-items:center;gap:16px;height:54px}
+.brand{font-family:var(--display);display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:700;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+.brand small{display:block;font-size:10px;font-weight:600;color:var(--faint);text-transform:none}
+nav.links{margin-left:auto;display:flex;gap:2px}
+nav.links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:13.5px;padding:7px 10px;border-radius:3px}
+nav.links a:hover{color:var(--text);background:var(--panel2)}
+.statusbar{border-bottom:1px solid var(--line);background:var(--inset);color:var(--muted);font-size:12.5px}
+.statusbar .wrap{display:flex;gap:18px;flex-wrap:wrap;padding-top:7px;padding-bottom:7px}
+.statusbar b{color:var(--text);font-weight:650}
+.dotlive{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:1px}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);
+ font:650 14px var(--font);padding:10px 16px;border-radius:3px;cursor:pointer;text-decoration:none;min-height:44px}
+.btn:hover{border-color:var(--faint)}
+.btn:active,.chip:active,.tab:active{transform:translateY(1px)}
+.btn.primary{background:var(--text);color:var(--panel);border-color:var(--text)}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.small{padding:7px 12px;font-size:13px;min-height:36px}
+/* page head: tool first, no hero */
+.pagehead{padding:26px 0 18px;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.pagehead h1{text-wrap:balance;font-family:var(--display);font-size:30px;font-weight:700;line-height:1.2;margin:0 0 5px;letter-spacing:-.015em;font-weight:750}
+.pagehead p{margin:0;color:var(--muted);max-width:62em;font-size:14.5px}
+.pagehead .meta{margin-left:auto;display:flex;gap:22px;color:var(--muted);font-size:12px;text-align:right}
+.pagehead .meta b{display:block;color:var(--text);font-size:16px}
+section{padding:14px 0 26px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.sec-head h2{font-family:var(--display);font-size:20px;margin:0;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);margin:0;font-size:13.5px}
+/* workbench */
+.workbench{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:14px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.panel-h{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line)}
+.panel-h h2,.panel-h h3{font-size:13px;margin:0;text-transform:none;color:var(--muted);font-weight:700}
+.panel-b{padding:16px}
+.tabs{display:flex;gap:0;border:1px solid var(--line2);border-radius:3px;overflow:hidden;margin-bottom:16px;width:fit-content;max-width:100%}
+.tab{border:0;background:transparent;color:var(--muted);font:650 13.5px var(--font);padding:9px 14px;cursor:pointer;min-height:40px}
+.tab+.tab{border-left:1px solid var(--line2)}
+.tab[aria-selected="true"]{background:var(--panel2);color:var(--text);box-shadow:inset 0 -2px 0 var(--accent)}
+label{display:block;font-weight:650;font-size:13px;margin:0 0 6px}
+label .hint{font-weight:500;color:var(--faint);font-size:12px}
+input[type=text],input[type=password],select{width:100%;background:var(--inset);border:1px solid var(--line2);color:var(--text);
+ border-radius:3px;padding:11px 12px;font:500 14.5px var(--font);min-height:44px}
+input.mono{font-family:var(--mono);font-size:13px}
+input::placeholder{color:var(--faint)}
+.form-grid{display:grid;grid-template-columns:1.5fr 1fr .6fr;gap:12px;align-items:end}
+.key-note{font-size:12.5px;color:var(--muted);border:1px solid var(--line);background:var(--inset);border-radius:3px;padding:11px 13px;margin-top:14px}
+.key-note b{color:var(--text)}
+.quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.quick span{font-size:12.5px;color:var(--muted);font-weight:600}
+.chip{border:1px solid var(--line2);background:var(--panel2);color:var(--text);border-radius:3px;padding:7px 11px;font:650 12.5px var(--font);cursor:pointer;min-height:36px}
+.chip:hover{border-color:var(--accent)}
+.alert{border-radius:3px;padding:13px 15px;margin-top:14px;font-size:14px;border:1px solid}
+.alert.error{background:var(--red-tint);border-color:var(--red-line)}
+.alert.error b{color:var(--red)}
+.alert.info{background:var(--ochre-tint);border-color:var(--ochre-line)}
+.alert p{margin:3px 0 0;color:var(--muted)}
+[hidden]{display:none!important}
+/* sample table (Dexscreener/Birdeye row pattern) */
+table.rows{width:100%;border-collapse:collapse;font-size:13.5px}
+table.rows th{text-align:left;color:var(--faint);font-size:11px;text-transform:none;font-weight:700;padding:9px 12px;border-bottom:1px solid var(--line)}
+table.rows td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.rows tr:last-child td{border-bottom:0}
+table.rows tbody tr{cursor:pointer}
+table.rows tbody tr:hover{background:var(--panel2)}
+.sym{font-weight:750}.nm{color:var(--muted);font-size:12.5px}
+.pill{display:inline-block;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:2px;border:1px solid;white-space:nowrap}
+.pill.research{color:var(--accent);border-color:var(--accent-line);background:var(--accent-tint)}
+.pill.watch{color:var(--ochre);border-color:var(--ochre-line);background:var(--ochre-tint)}
+.pill.avoid{color:var(--red);border-color:var(--red-line);background:var(--red-tint)}
+.score-chip{font-weight:800;font-size:17px}.score-chip small{font-size:11px;color:var(--faint);font-weight:600}
+.mint{font-family:var(--mono);font-size:11px;color:var(--faint);word-break:break-all}
+.panel-f{padding:11px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+/* memo */
+#result{margin-top:14px}
+.memo{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.memo-head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}
+.memo-head h3{font-family:var(--display);margin:0;font-size:27px;letter-spacing:-.015em}
+.sample-banner,.live-banner{display:inline-block;font-size:11px;font-weight:800;padding:4px 9px;border-radius:2px;margin-bottom:9px;border:1px solid}
+.sample-banner{color:var(--ochre);border-color:var(--ochre-line);background:var(--ochre-tint)}
+.live-banner{color:var(--accent);border-color:var(--accent-line);background:var(--accent-tint)}
+.verdict-line{display:inline-block;font-size:15px;font-weight:800;margin:8px 0 6px;border:2px solid currentColor;border-radius:2px;padding:3px 10px;transform:rotate(-1deg)}
+.verdict-line.research{color:var(--accent)}.verdict-line.watch{color:var(--ochre)}.verdict-line.avoid{color:var(--red)}
+.memo-sub{color:var(--muted);font-size:13px;margin:0}
+.gauge-wrap{text-align:center;min-width:190px}
+.gauge-num{font-size:40px;font-weight:850;line-height:1;margin-top:-62px;font-variant-numeric:tabular-nums}
+.gauge-num small{font-size:14px;color:var(--muted)}
+.gauge-label{font-size:10.5px;text-transform:none;color:var(--muted);font-weight:700;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-bottom:18px}
+.stat{background:var(--inset);padding:13px 14px}
+.stat .k{font-size:10.5px;text-transform:none;color:var(--muted);font-weight:700}
+.stat .v{font-size:20px;font-weight:800;margin:3px 0 2px;word-break:break-word}
+.stat .s{font-size:10.5px;color:var(--faint);font-family:var(--mono);word-break:break-all;line-height:1.45}
+.pos{color:var(--accent)}.neg{color:var(--red)}
+.memo-cols{display:grid;grid-template-columns:1.25fr .75fr;gap:26px}
+.memo h4{font-size:12px;text-transform:none;color:var(--muted);margin:20px 0 10px}
+.memo h4:first-child{margin-top:0}
+.check{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:0}
+.badge{font-size:10.5px;font-weight:850;padding:4px 8px;border-radius:2px;min-width:64px;text-align:center}
+.badge.PASS{background:var(--accent-tint);color:var(--accent)}
+.badge.WARN{background:var(--ochre-tint);color:var(--ochre)}
+.badge.FAIL{background:var(--red-tint);color:var(--red)}
+.badge.UNKNOWN{background:var(--unknown-tint);color:var(--unknown)}
+.check .nm{font-weight:700;color:var(--text);font-size:14.5px}
+.check .dt{color:var(--muted);font-size:13px}
+.check .src,.fact .src{font-family:var(--mono);font-size:10.5px;color:var(--faint);word-break:break-all;line-height:1.5}
+.pts{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.pts.zero{color:var(--faint)}
+.fact{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.fact:last-child{border-bottom:0}
+.fact .fv{font-weight:750;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fact .fl{font-size:14px}
+.bar-track{height:12px;border-radius:4px;background:var(--inset);border:1px solid var(--line);overflow:hidden;display:flex;margin:9px 0 7px}
+.bar-top10{background:var(--ochre);height:100%}
+.bar-rest{background:var(--accent);height:100%}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+.band{position:relative;height:54px;margin:24px 6px 8px}
+.band-track{position:absolute;left:0;right:0;top:24px;height:8px;border-radius:4px;background:var(--inset);border:1px solid var(--line)}
+.band-range{position:absolute;top:24px;height:8px;border-radius:4px;background:var(--accent);opacity:.55}
+.band-marker{position:absolute;top:12px;width:3px;height:32px;border-radius:2px;background:var(--text)}
+.band-marker.actual{background:var(--red);width:4px}
+.band-tag{position:absolute;top:-14px;transform:translateX(-50%);font-size:11px;font-weight:750;white-space:nowrap;color:var(--text)}
+.band-tag.actual{color:var(--red);top:46px}
+.band-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--faint);font-family:var(--mono)}
+.comp-note{border:1px solid var(--ochre-line);background:var(--ochre-tint);border-radius:3px;padding:11px 13px;font-size:13px;color:var(--muted);margin-top:12px}
+.comp-note b{color:var(--ochre)}
+.unverified{border:1px solid var(--unknown-line);background:var(--unknown-tint);border-radius:3px;padding:14px 16px}
+.unverified h4{color:var(--unknown);margin-top:0}
+.unverified li{color:var(--muted);font-size:13.5px}
+details{margin-top:16px;border:1px solid var(--line);border-radius:3px;padding:12px 15px;background:var(--inset)}
+summary{cursor:pointer;font-weight:700}
+details code{font-family:var(--mono);font-size:11px;color:var(--accent);word-break:break-all}
+details li{margin:5px 0;color:var(--muted);font-size:12.5px}
+.memo-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.empty{border:1px dashed var(--line2);border-radius:var(--r);padding:34px 22px;text-align:center;color:var(--muted)}
+.skel{border-radius:3px;background:var(--panel2)}
+table.method{width:100%;border-collapse:collapse;font-size:13.5px}
+table.method th,table.method td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.method th{color:var(--faint);font-size:11px;text-transform:none}
+table.method td:first-child{font-weight:700;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{padding:16px}
+.step .n{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:800;}
+.step h3{margin:7px 0 6px;font-size:15px}
+.step p{color:var(--muted);margin:0;font-size:13.5px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px;margin-top:16px;background:var(--panel)}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer h4{color:var(--text);margin:0 0 9px;font-size:12px;text-transform:none}
+footer a{color:var(--muted);text-decoration:none;display:block;margin:5px 0}
+footer a:hover{color:var(--accent)}
+
+/* result memo: field-report ledger */
+.memo{padding:0;overflow:hidden}
+.memo-top{background:var(--text);color:var(--panel);padding:20px 22px 18px;border-bottom:3px double var(--line2)}
+.memo-top h3{font-family:var(--display);margin:0;font-size:30px;letter-spacing:-.015em;line-height:1.15}
+.memo-top .mint{color:#b9c6b4;margin-top:5px}
+.memo-top .memo-sub{color:#cdd8c8;max-width:52em}
+.memo-top .live-banner{color:#9fe3bd;border-color:rgba(159,227,189,.55);background:rgba(159,227,189,.12)}
+.memo-top .sample-banner{color:#f2cf8b;border-color:rgba(242,207,139,.55);background:rgba(242,207,139,.12)}
+.memo-head{display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center;border:0;padding:0;margin:0}
+.verdict-stamp{display:inline-block;font-size:17px;font-weight:850;letter-spacing:.04em;margin:13px 0 9px;border:2.5px solid currentColor;border-radius:3px;padding:5px 13px;transform:rotate(-1.2deg);text-transform:uppercase}
+.verdict-stamp.research{color:#9fe3bd}.verdict-stamp.watch{color:#f2cf8b}.verdict-stamp.avoid{color:#f3a49c}
+.score-block{text-align:center;min-width:196px;border-left:1px solid rgba(246,247,241,.22);padding-left:24px}
+.score-block .gauge-num{color:var(--panel)}
+.score-block .gauge-label{color:#b9c6b4}
+.counts{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.count{font-size:11px;font-weight:800;padding:4px 9px;border:1px solid rgba(246,247,241,.35);border-radius:2px;color:#e6ecdf}
+.memo-body{padding:20px 22px 22px}
+.drivers{border:1px solid var(--line);background:var(--panel2);border-radius:3px;padding:14px 16px;margin-bottom:18px}
+.drivers h4{margin:0 0 9px}
+.breakdown{display:flex;height:14px;border:1px solid var(--line2);border-radius:2px;overflow:hidden;background:var(--inset)}
+.breakdown span{display:block;height:100%}
+.seg-WARN{background:var(--ochre)}.seg-FAIL{background:var(--red)}.seg-UNKNOWN{background:var(--unknown)}
+.drivers p{margin:9px 0 0;color:var(--muted);font-size:13.5px}
+.drivers b{color:var(--text)}
+.sec-title{font-family:var(--display);font-size:17px;color:var(--text);margin:22px 0 4px;padding-bottom:7px;border-bottom:2px solid var(--text)}
+.memo-cols .sec-title:first-child,.memo-body>.sec-title:first-child{margin-top:0}
+sup.ref{font-size:10px;color:var(--accent);font-weight:800;margin-left:3px;white-space:nowrap}
+.stat .v{font-size:23px}
+.check{border-left:3px solid var(--line);padding-left:12px}
+.check.WARN{border-left-color:var(--ochre)}.check.FAIL{border-left-color:var(--red)}
+.check.UNKNOWN{border-left-color:var(--unknown)}.check.PASS{border-left-color:var(--accent-line)}
+.pts-bar{height:5px;background:var(--inset);border-radius:2px;margin-top:6px;overflow:hidden;width:74px}
+.pts-bar span{display:block;height:100%;background:var(--ochre)}
+.check.FAIL .pts-bar span{background:var(--red)}.check.UNKNOWN .pts-bar span{background:var(--unknown)}
+.fact{align-items:baseline}
+.sources{margin-top:20px}
+.sources ol{margin:10px 0 0;padding-left:22px}
+.sources li{margin:6px 0;color:var(--muted);font-size:12px}
+.sources code{font-family:var(--mono);font-size:11px;color:var(--accent);word-break:break-all}
+@media(max-width:640px){
+ .memo-head{grid-template-columns:1fr;gap:16px}
+ .score-block{border-left:0;border-top:1px solid rgba(246,247,241,.22);padding:14px 0 0;text-align:left;display:flex;align-items:center;gap:16px}
+ .score-block .gauge-num{margin-top:0;font-size:34px}
+ .score-block .gauge-label{margin-top:2px}
+ .memo-top,.memo-body{padding-left:16px;padding-right:16px}
+ .memo-top h3{font-size:26px}
+}
+@media(max-width:960px){
+ .workbench{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .memo-cols{grid-template-columns:1fr}.memo-head{grid-template-columns:1fr}
+ .gauge-wrap{justify-self:start}
+ .steps{grid-template-columns:1fr}
+ footer .cols{grid-template-columns:1fr}
+ nav.links{display:none}
+ .pagehead .meta{margin-left:0;text-align:left}
+ table.rows .hide-m{display:none}
+}
+@media(max-width:520px){
+ .check{grid-template-columns:auto 1fr}.pts{grid-column:2}
+ .memo{padding:16px}
+ .tabs{width:100%}.tab{flex:1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#analyzer">Skip to analyzer</a>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="#top" aria-label="LongTail Scout home"><svg width="34" height="34" viewBox="0 0 64 64" role="img" aria-label="LongTail Scout logo"><rect width="64" height="64" rx="12" fill="#f6f7f1"/><g fill="#17663f"><rect x="12" y="18" width="5" height="28" rx="1.5"/><rect x="20" y="26" width="5" height="20" rx="1.5" opacity=".75"/><rect x="28" y="33" width="5" height="13" rx="1.5" opacity=".5"/></g><path d="M36 43 C42 43 44 40 48 38" stroke="#17663f" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/><circle cx="50" cy="37" r="6.5" fill="none" stroke="#1d2b23" stroke-width="2.5"/><circle cx="50" cy="37" r="2" fill="#1d2b23"/><path d="M12 50 H52" stroke="#9fb09a" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>LongTail Scout<small>Solana due diligence</small></span>
+  </a>
+  <nav class="links" aria-label="Primary">
+    <a href="#analyzer">Analyzer</a><a href="#samples">Samples</a><a href="#how">How it works</a><a href="#method">Methodology</a>
+  </nav>
+  <a class="btn primary small" href="#analyzer" style="margin-left:auto">Analyze a token</a>
+</div></header>
+<div class="statusbar"><div class="wrap">
+  <span><b>Read-only.</b> Never signs or trades</span>
+  <span>Data: <b>CoinGecko API</b></span>
+  <span>Network: <b>Solana</b></span>
+  <span>Every figure cited to endpoint + field</span>
+</div></div>
+
+<main id="top" class="wrap">
+  <div class="pagehead">
+    <div>
+      <h1>Solana token due diligence</h1>
+      <p>Paste a mint. Structural checks, mint/freeze authority, liquidity vs FDV, holder concentration, honeypot, GT Score, plus calibrated FDV comparables, in one memo. Anything unverifiable is listed as UNKNOWN, never guessed.</p>
+    </div>
+    <div class="meta" aria-label="Product facts">
+      <span><b class="num">6</b>CoinGecko endpoints</span>
+      <span><b class="num">0 to 100</b>itemised risk score</span>
+      <span><b>UNKNOWN</b>when data is missing</span>
+    </div>
+  </div>
+
+  <div class="workbench">
+  <section id="analyzer" aria-labelledby="analyzer-h" style="padding:0">
+    <div class="panel">
+      <div class="panel-h"><h2 id="analyzer-h">Token analyzer</h2></div>
+      <div class="panel-b">
+      <div class="tabs" role="tablist" aria-label="Analyzer mode">
+        <button class="tab" role="tab" id="tab-live" aria-selected="true" aria-controls="panel-live" type="button">Live analysis</button>
+        <button class="tab" role="tab" id="tab-demo" aria-selected="false" aria-controls="panel-demo" type="button">Demo samples (no key)</button>
+      </div>
+      <div id="panel-live" role="tabpanel" aria-labelledby="tab-live">
+        <form id="live-form" novalidate>
+          <div class="form-grid">
+            <div>
+              <label for="mint">Solana token mint <span class="hint">base58, 32 to 44 characters</span></label>
+              <input class="mono" type="text" id="mint" name="mint" placeholder="e.g. DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" autocomplete="off" spellcheck="false" required>
+            </div>
+            <div>
+              <label for="apikey">Your CoinGecko API key <span class="hint">, stays in this tab</span></label>
+              <input type="password" id="apikey" name="apikey" placeholder="Paste your key" autocomplete="off" required>
+            </div>
+            <div>
+              <label for="keytype">Key type</label>
+              <select id="keytype" name="keytype">
+                <option value="pro" selected>Analyst / Pro</option>
+                <option value="demo">Free Demo</option>
+              </select>
+            </div>
+          </div>
+          <div class="quick"><span>Try:</span>
+            <button class="chip" type="button" data-fill="So11111111111111111111111111111111111111112">SOL</button>
+            <button class="chip" type="button" data-fill="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+            <button class="chip" type="button" data-fill="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">JUP</button>
+            <button class="chip" type="button" data-fill="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+            <span style="margin-left:auto"></span>
+            <button class="btn primary" type="submit" id="run-btn">Run due diligence</button>
+          </div>
+        </form>
+        <div class="key-note"><b>Your key, your browser.</b> Kept only in this tab's <code>sessionStorage</code> and sent <b>only</b> to CoinGecko as the auth header. No backend, no analytics. <button class="chip" type="button" id="forget-key" style="margin-left:6px">Forget my key</button>
+        <br>No key yet? Use <b>Demo samples</b>, or get a free Demo key from CoinGecko. Some endpoints (top holders) need Analyst or above, without them the memo degrades honestly to UNKNOWN.</div>
+      </div>
+      <div id="panel-demo" role="tabpanel" aria-labelledby="tab-demo" hidden>
+        <p style="color:var(--muted);margin:0 0 14px;font-size:13.5px">Full memos from <b style="color:var(--text)">real CoinGecko data captured 11 Dec 2026</b>, bundled with this page and labelled SAMPLE.</p>
+        <div class="quick" style="margin-top:0">
+          <button class="chip" type="button" data-demo="SOL">SOL, risk 10</button>
+          <button class="chip" type="button" data-demo="JUP">JUP, risk 22</button>
+          <button class="chip" type="button" data-demo="BONK">BONK, risk 29</button>
+          <button class="chip" type="button" data-demo="USDC">USDC, risk 32</button>
+        </div>
+      </div>
+      <div id="alert" aria-live="polite"></div>
+      <div id="result" aria-live="polite">
+        <div class="empty" id="empty-state">
+          <b style="color:var(--text);font-size:15px">No memo yet</b>
+          <p style="margin:5px auto 0;max-width:34em;font-size:13.5px">Paste a Solana mint and your CoinGecko key above, or open a sample verdict to see exactly what you get.</p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="samples" aria-labelledby="samples-h" style="padding:0">
+    <div class="panel">
+      <div class="panel-h"><h2 id="samples-h">Sample verdicts</h2><span style="margin-left:auto;color:var(--faint);font-size:12px">11 Dec 2026, sample</span></div>
+      <div style="overflow-x:auto">
+      <table class="rows" aria-label="Sample verdicts from 11 December 2026">
+        <thead><tr><th>Token</th><th>Verdict</th><th style="text-align:right">Risk</th><th class="hide-m" style="text-align:right">Price</th><th class="hide-m" style="text-align:right">FDV</th></tr></thead>
+        <tbody id="sample-rows"></tbody>
+      </table>
+      </div>
+      <div class="panel-f">Real CoinGecko data captured 11 Dec 2026. Tap a row for the full memo, no key needed. USDC issuer authority is flagged as a trust assumption, not scored like a memecoin; BONK is WATCH mainly on thin DEX reserves vs FDV.</div>
+    </div>
+  </section>
+  </div>
+
+  <section id="how" aria-labelledby="how-h">
+    <div class="sec-head"><h2 id="how-h">How it works</h2><p>Four CoinGecko calls, transparent checks, one memo you can re-add by hand.</p></div>
+    <div class="steps">
+      <div class="panel step"><h3>Grounded by construction</h3>
+        <p>Price, FDV, volume, pool liquidity, GT Score, authorities, honeypot flag, holders. Every figure names its endpoint and field.</p></div>
+      <div class="panel step"><h3>Structural red flags</h3>
+        <p>Live mint/freeze authority, thin reserves vs FDV, concentrated holders. PASS / WARN / FAIL / UNKNOWN with itemised points summing to 0 to 100.</p></div>
+      <div class="panel step"><h3>Calibrated comparables</h3>
+        <p>Trending-pool peers' FDV ÷ liquidity multiples imply an FDV band at this token's liquidity, priced by the market's own multiples. Not scored.</p></div>
+    </div>
+    <div class="steps" style="margin-top:14px">
+      <div class="panel step"><h3>Verdicts</h3><p><span class="pill research">Research</span> risk &lt; 25<br><span class="pill watch">Watch</span> risk 25 to 49<br><span class="pill avoid">Avoid</span> risk ≥ 50</p></div>
+      <div class="panel step"><h3>Honesty rules</h3><p>Missing data becomes UNKNOWN plus uncertainty points and a “Could not verify” entry. Samples are labelled SAMPLE. A risk screen, not investment advice.</p></div>
+      <div class="panel step"><h3>CLI agent</h3><p>The open-source Python agent (stdlib only) adds autonomous new-pool <b style="color:var(--text)">scan</b> and read-only <b style="color:var(--text)">wallet</b> exposure reports. This page mirrors its scoring exactly.</p></div>
+    </div>
+  </section>
+
+  <section id="method" aria-labelledby="method-h">
+    <div class="sec-head"><h2 id="method-h">Methodology &amp; limits</h2><p>A transparent heuristic, not a calibrated probability. Exactly what each point means:</p></div>
+    <div class="panel" style="overflow-x:auto">
+      <table class="method">
+        <thead><tr><th>Check</th><th>Rule</th><th>Risk points</th></tr></thead>
+        <tbody>
+          <tr><td>Mint / freeze authority</td><td>Still live. Regulated stablecoins (USDC/USDT): WARN as issuer-trust. Field absent: UNKNOWN.</td><td>+25 fail, +5 warn, +10 unknown</td></tr>
+          <tr><td>Honeypot flag</td><td>CoinGecko <code>is_honeypot = "yes"</code>.</td><td>+30</td></tr>
+          <tr><td>Developer holding</td><td>Developer wallet share &gt; 10% / &gt; 5%.</td><td>+15 / +7</td></tr>
+          <tr><td>Liquidity vs FDV</td><td>Reserves ÷ FDV &lt; 2% / &lt; 5%. Capped WARN when market cap &gt; $100M (CEX depth excluded).</td><td>+25 / +12</td></tr>
+          <tr><td>Volume / liquidity</td><td>24h turnover &gt; 5× deepest-pool liquidity.</td><td>+15</td></tr>
+          <tr><td>GT Score band</td><td>GT Score &lt; 40 / &lt; 60.</td><td>+15 / +7</td></tr>
+          <tr><td>Top-10 concentration</td><td>Top 10 &gt; 50% / &gt; 35%. Capped WARN at 100k+ holders. Unfetchable: UNKNOWN.</td><td>+20 / +10, +5 unknown</td></tr>
+          <tr><td>Comparables</td><td>Trending peers &gt; $10K liquidity; median &amp; p25 to p75 band. <b>Not scored.</b> Large-cap/CEX-heavy: band understates fair FDV, labelled as such in the memo.</td><td>,</td></tr>
+        </tbody>
+      </table>
+      <div class="panel-f"><b style="color:var(--text)">Limits:</b> thresholds are judgement calls, not backtested probabilities; onchain reserves exclude CEX liquidity; holder labels are incomplete; trending peers suit long-tail tokens best; a low score means “no structural red flag found in this data”, never “safe investment”. Verify the mint itself, look-alikes share names and symbols.</div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div>
+      <a class="brand" href="#top" style="margin-bottom:10px"><svg width="30" height="30" viewBox="0 0 64 64" role="img" aria-label="LongTail Scout logo"><rect width="64" height="64" rx="12" fill="#f6f7f1"/><g fill="#17663f"><rect x="12" y="18" width="5" height="28" rx="1.5"/><rect x="20" y="26" width="5" height="20" rx="1.5" opacity=".75"/><rect x="28" y="33" width="5" height="13" rx="1.5" opacity=".5"/></g><path d="M36 43 C42 43 44 40 48 38" stroke="#17663f" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/><circle cx="50" cy="37" r="6.5" fill="none" stroke="#1d2b23" stroke-width="2.5"/><circle cx="50" cy="37" r="2" fill="#1d2b23"/><path d="M12 50 H52" stroke="#9fb09a" stroke-width="2" stroke-linecap="round"/></svg><span>LongTail Scout</span></a>
+      <p style="margin:0;max-width:36em">Solana token due-diligence agent for the Long Tail hackathon (CoinGecko API × Superteam), AI Agents track. Read-only research tooling. Not investment advice.</p>
+    </div>
+    <div><h4>Product</h4>
+      <a href="#analyzer">Live analyzer</a><a href="#samples">Sample verdicts</a><a href="#how">How it works</a><a href="#method">Methodology &amp; limits</a>
+    </div>
+    <div><h4>Data &amp; attribution</h4>
+      <p style="margin:0">Market and onchain data: <a href="https://www.coingecko.com/en/api" rel="noopener" style="display:inline;color:var(--accent)">CoinGecko API</a>, attributed per CoinGecko brand guidelines. Samples: real data captured 11 Dec 2026, labelled SAMPLE.</p>
+    </div>
+  </div>
+  <p style="margin:24px 0 0;font-size:12px;color:var(--faint)">LongTail Scout · Static page, no backend, no tracking. Your API key never leaves your browser except to CoinGecko.</p>
+</div></footer>
+<script>
+"use strict";
+/* LongTail Scout web analyzer.
+   Scoring mirrors src/agent.py check-for-check (same thresholds, caps and
+   points), with one deliberate honesty fix from the enterprise audit:
+   an absent authority field is UNKNOWN, not silently "revoked".
+   No backend: the visitor's key goes only to CoinGecko. */
+const SAMPLE_DATE = "11 Dec 2026";
+const SAMPLES = [{"mint":"So11111111111111111111111111111111111111112","name":"Wrapped SOL","symbol":"SOL","sample_data":false,"verdict":"RESEARCH — no structural red flag found","risk_score":10,"facts":[{"label":"Price","value":"$58.07","source":"GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112 .data.attributes.price_usd"},{"label":"FDV","value":"$815.26M","source":"GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112 .data.attributes.fdv_usd"},{"label":"Market cap","value":"$817.22M","source":"GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112 .data.attributes.market_cap_usd"},{"label":"24h volume","value":"$2.08B","source":"GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112 .data.attributes.volume_usd.h24"},{"label":"24h price change","value":"-4.8%","source":"GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112?include=top_pools .included[deepest].attributes.price_change_percentage.h24"},{"label":"Deepest pool liquidity","value":"$1.85B","source":"GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112?include=top_pools .included[].attributes.reserve_in_usd (max)"},{"label":"Total pool reserves (all pools)","value":"$15.66B","source":"GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112 .data.attributes.total_reserve_in_usd"},{"label":"GT Score","value":"90/100","source":"GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info .data.attributes.gt_score"},{"label":"Honeypot flag","value":"unknown","source":"GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info .data.attributes.is_honeypot"},{"label":"Holder count","value":"3,918,621","source":"GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info .data.attributes.holders.count"}],"checks":[{"name":"Mint authority","verdict":"PASS","points":0,"detail":"revoked / not set (API reports \"no\")","source":"GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info .data.attributes.mint_authority"},{"name":"Freeze authority","verdict":"PASS","points":0,"detail":"revoked / not set (API reports \"no\")","source":"GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info .data.attributes.freeze_authority"},{"name":"Liquidity vs FDV","verdict":"PASS","points":0,"detail":"onchain pool reserves hold 1921.4% of FDV — DEX exit depth is adequate relative to valuation","source":"derived: total_reserve_in_usd / fdv_usd (both above)"},{"name":"Volume / liquidity (24h)","verdict":"PASS","points":0,"detail":"1.1x turnover — within normal range","source":"derived: volume_usd.h24 / reserve_in_usd"},{"name":"GT Score band","verdict":"PASS","points":0,"detail":"90/100","source":"GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info .data.attributes.gt_score"},{"name":"Top-10 holder concentration","verdict":"WARN","points":10,"detail":"top 10 wallets hold 59.7% of supply (2 of the top 10 are labelled pool/exchange wallets); capped at WARN for 100k+ holders (treasury/vesting likely in top 10)","source":"GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/top_holders"}],"comparables":{"peers":20,"median_multiple":15.12,"p25_multiple":5.71,"p75_multiple":29.65,"implied_fdv_band_usd":[10591363399,54986924251],"implied_fdv_median_usd":28042418964,"actual_fdv_usd":815258783.563689,"source":"GET /onchain/networks/solana/trending_pools .data[].attributes.{fdv_usd,reserve_in_usd}"},"unverified":[],"endpoints_used":["/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112?include=top_pools","/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info","/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/top_holders","/onchain/networks/solana/trending_pools"],"sample":true},{"mint":"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN","name":"Jupiter","symbol":"JUP","sample_data":false,"verdict":"RESEARCH — no structural red flag found","risk_score":22,"facts":[{"label":"Price","value":"$0.1942","source":"GET /onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN .data.attributes.price_usd"},{"label":"FDV","value":"$1.33B","source":"GET /onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN .data.attributes.fdv_usd"},{"label":"Market cap","value":"$644.51M","source":"GET /onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN .data.attributes.market_cap_usd"},{"label":"24h volume","value":"$2.71M","source":"GET /onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN .data.attributes.volume_usd.h24"},{"label":"24h price change","value":"-5.7%","source":"GET /onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN?include=top_pools .included[deepest].attributes.price_change_percentage.h24"},{"label":"Deepest pool liquidity","value":"$1.35M","source":"GET /onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN?include=top_pools .included[].attributes.reserve_in_usd (max)"},{"label":"Total pool reserves (all pools)","value":"$3.15M","source":"GET /onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN .data.attributes.total_reserve_in_usd"},{"label":"GT Score","value":"90/100","source":"GET /onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/info .data.attributes.gt_score"},{"label":"Honeypot flag","value":"unknown","source":"GET /onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/info .data.attributes.is_honeypot"},{"label":"Holder count","value":"824,519","source":"GET /onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/info .data.attributes.holders.count"}],"checks":[{"name":"Mint authority","verdict":"PASS","points":0,"detail":"revoked / not set (API reports \"no\")","source":"GET /onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/info .data.attributes.mint_authority"},{"name":"Freeze authority","verdict":"PASS","points":0,"detail":"revoked / not set (API reports \"no\")","source":"GET /onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/info .data.attributes.freeze_authority"},{"name":"Developer holding","verdict":"PASS","points":0,"detail":"developer wallet holds 0.00% of supply","source":"GET /onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/info .data.attributes.developer_holding_percentage"},{"name":"Liquidity vs FDV","verdict":"WARN","points":12,"detail":"onchain pool reserves hold 0.2% of FDV — DEX exit depth is thin relative to valuation; capped at WARN because market cap > $100M and CEX liquidity is not in onchain reserves","source":"derived: total_reserve_in_usd / fdv_usd (both above)"},{"name":"Volume / liquidity (24h)","verdict":"PASS","points":0,"detail":"2.0x turnover — within normal range","source":"derived: volume_usd.h24 / reserve_in_usd"},{"name":"GT Score band","verdict":"PASS","points":0,"detail":"90/100","source":"GET /onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/info .data.attributes.gt_score"},{"name":"Top-10 holder concentration","verdict":"WARN","points":10,"detail":"top 10 wallets hold 64.7% of supply; capped at WARN for 100k+ holders (treasury/vesting likely in top 10)","source":"GET /onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/top_holders"}],"comparables":{"peers":20,"median_multiple":15.12,"p25_multiple":5.71,"p75_multiple":29.65,"implied_fdv_band_usd":[7703614,39994667],"implied_fdv_median_usd":20396617,"actual_fdv_usd":1332278585.0671,"source":"GET /onchain/networks/solana/trending_pools .data[].attributes.{fdv_usd,reserve_in_usd}"},"unverified":[],"endpoints_used":["/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN?include=top_pools","/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/info","/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/top_holders"],"sample":true},{"mint":"DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263","name":"Bonk","symbol":"Bonk","sample_data":false,"verdict":"WATCH — research further","risk_score":29,"facts":[{"label":"Price","value":"$0.000001871","source":"GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 .data.attributes.price_usd"},{"label":"FDV","value":"$164.76M","source":"GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 .data.attributes.fdv_usd"},{"label":"Market cap","value":"$164.76M","source":"GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 .data.attributes.market_cap_usd"},{"label":"24h volume","value":"$417.0K","source":"GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 .data.attributes.volume_usd.h24"},{"label":"24h price change","value":"-2.0%","source":"GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include=top_pools .included[deepest].attributes.price_change_percentage.h24"},{"label":"Deepest pool liquidity","value":"$189.5K","source":"GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include=top_pools .included[].attributes.reserve_in_usd (max)"},{"label":"Total pool reserves (all pools)","value":"$1.30M","source":"GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 .data.attributes.total_reserve_in_usd"},{"label":"GT Score","value":"59/100","source":"GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.gt_score"},{"label":"Honeypot flag","value":"unknown","source":"GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.is_honeypot"},{"label":"Holder count","value":"1,015,527","source":"GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.holders.count"}],"checks":[{"name":"Mint authority","verdict":"PASS","points":0,"detail":"revoked / not set (API reports \"no\")","source":"GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.mint_authority"},{"name":"Freeze authority","verdict":"PASS","points":0,"detail":"revoked / not set (API reports \"no\")","source":"GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.freeze_authority"},{"name":"Developer holding","verdict":"PASS","points":0,"detail":"developer wallet holds 0.00% of supply","source":"GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.developer_holding_percentage"},{"name":"Liquidity vs FDV","verdict":"WARN","points":12,"detail":"onchain pool reserves hold 0.8% of FDV — DEX exit depth is thin relative to valuation; capped at WARN because market cap > $100M and CEX liquidity is not in onchain reserves","source":"derived: total_reserve_in_usd / fdv_usd (both above)"},{"name":"Volume / liquidity (24h)","verdict":"PASS","points":0,"detail":"2.2x turnover — within normal range","source":"derived: volume_usd.h24 / reserve_in_usd"},{"name":"GT Score band","verdict":"WARN","points":7,"detail":"59/100","source":"GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.gt_score"},{"name":"Top-10 holder concentration","verdict":"WARN","points":10,"detail":"top 10 wallets hold 40.4% of supply (1 of the top 10 are labelled pool/exchange wallets)","source":"GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders"}],"comparables":{"peers":20,"median_multiple":15.12,"p25_multiple":5.71,"p75_multiple":29.65,"implied_fdv_band_usd":[1082571,5620359],"implied_fdv_median_usd":2866290,"actual_fdv_usd":164762455.755363,"source":"GET /onchain/networks/solana/trending_pools .data[].attributes.{fdv_usd,reserve_in_usd}"},"unverified":[],"endpoints_used":["/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include=top_pools","/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info","/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders"],"sample":true},{"mint":"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v","name":"USD Coin","symbol":"USDC","sample_data":false,"verdict":"WATCH — research further","risk_score":32,"facts":[{"label":"Price","value":"$0.9990","source":"GET /onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v .data.attributes.price_usd"},{"label":"FDV","value":"$8.42B","source":"GET /onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v .data.attributes.fdv_usd"},{"label":"Market cap","value":"$69.57B","source":"GET /onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v .data.attributes.market_cap_usd"},{"label":"24h volume","value":"$521.04M","source":"GET /onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v .data.attributes.volume_usd.h24"},{"label":"24h price change","value":"+0.4%","source":"GET /onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v?include=top_pools .included[deepest].attributes.price_change_percentage.h24"},{"label":"Deepest pool liquidity","value":"$5.96B","source":"GET /onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v?include=top_pools .included[].attributes.reserve_in_usd (max)"},{"label":"Total pool reserves (all pools)","value":"$288.53M","source":"GET /onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v .data.attributes.total_reserve_in_usd"},{"label":"GT Score","value":"79/100","source":"GET /onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/info .data.attributes.gt_score"},{"label":"Honeypot flag","value":"unknown","source":"GET /onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/info .data.attributes.is_honeypot"},{"label":"Holder count","value":"9,642,986","source":"GET /onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/info .data.attributes.holders.count"}],"checks":[{"name":"Mint authority","verdict":"WARN","points":5,"detail":"issuer-controlled by design (regulated stablecoin) — you trust the issuer, not the contract","source":"GET /onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/info .data.attributes.mint_authority"},{"name":"Freeze authority","verdict":"WARN","points":5,"detail":"issuer-controlled by design (regulated stablecoin) — you trust the issuer, not the contract","source":"GET /onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/info .data.attributes.freeze_authority"},{"name":"Liquidity vs FDV","verdict":"WARN","points":12,"detail":"onchain pool reserves hold 3.4% of FDV — DEX exit depth is thin relative to valuation","source":"derived: total_reserve_in_usd / fdv_usd (both above)"},{"name":"Volume / liquidity (24h)","verdict":"PASS","points":0,"detail":"0.1x turnover — within normal range","source":"derived: volume_usd.h24 / reserve_in_usd"},{"name":"GT Score band","verdict":"PASS","points":0,"detail":"79/100","source":"GET /onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/info .data.attributes.gt_score"},{"name":"Top-10 holder concentration","verdict":"WARN","points":10,"detail":"top 10 wallets hold 41.3% of supply","source":"GET /onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/top_holders"}],"comparables":{"peers":20,"median_multiple":15.12,"p25_multiple":5.71,"p75_multiple":29.65,"implied_fdv_band_usd":[34035861207,176703154403],"implied_fdv_median_usd":90115676691,"actual_fdv_usd":8415379612.04094,"source":"GET /onchain/networks/solana/trending_pools .data[].attributes.{fdv_usd,reserve_in_usd}"},"unverified":[],"endpoints_used":["/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v?include=top_pools","/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/info","/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/top_holders"],"sample":true}];
+const STABLECOIN_MINTS = new Set([
+  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", // USDC
+  "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"  // USDT
+]);
+const BASES = {
+  pro:  { base: "https://pro-api.coingecko.com/api/v3", header: "x-cg-pro-api-key" },
+  demo: { base: "https://api.coingecko.com/api/v3",     header: "x-cg-demo-api-key" }
+};
+
+/* ---------- pure helpers (unit-tested under Node) ---------- */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function num(x){const n=parseFloat(x);return Number.isFinite(n)?n:null;}
+function isValidMint(m){return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(String(m||"").trim());}
+/* Micro-price safe USD: significant digits below $1 (fixes CLI "$0.0000"). */
+function usd(x){
+  if(x==null||!Number.isFinite(x))return "n/a";
+  const a=Math.abs(x), sign=x<0?"-":"";
+  if(a>=1e9)return sign+"$"+(a/1e9).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+"B";
+  if(a>=1e6)return sign+"$"+(a/1e6).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+"M";
+  if(a>=1e3)return sign+"$"+(a/1e3).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+"K";
+  if(a>=1)return sign+"$"+a.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  if(a===0)return "$0";
+  if(a>=0.01)return sign+"$"+a.toFixed(4);
+  // e.g. 0.00000187 -> $0.00000187 (4 significant digits, never $0.0000)
+  const digits=Math.min(12,Math.max(4,-Math.floor(Math.log10(a))+3));
+  return sign+"$"+a.toFixed(digits).replace(/0+$/,"").replace(/\.$/,"");
+}
+function authorityLive(v){
+  if(v===undefined||v===null)return null;              // absent => UNKNOWN
+  if(typeof v==="boolean")return v;
+  const t=String(v).trim().toLowerCase();
+  if(t==="yes"||t==="true")return true;
+  if(t==="no"||t==="false"||t===""||t==="null"||t==="none")return false;
+  return true; // an actual authority address
+}
+function median(sorted){const n=sorted.length;return n%2?sorted[(n-1)/2]:(sorted[n/2-1]+sorted[n/2])/2;}
+/* Python statistics.quantiles(n=4) default = exclusive method. */
+function quartilesExclusive(sorted){
+  const n=sorted.length,out=[];
+  for(let i=1;i<4;i++){
+    const pos=i*(n+1)/4, lo=Math.floor(pos), frac=pos-lo;
+    if(lo<1)out.push(sorted[0]);
+    else if(lo>=n)out.push(sorted[n-1]);
+    else out.push(sorted[lo-1]+frac*(sorted[lo]-sorted[lo-1]));
+  }
+  return out; // [p25,p50,p75]
+}
+function verdictFor(score){
+  if(score>=50)return{key:"avoid",label:"AVOID",full:"AVOID"};
+  if(score>=25)return{key:"watch",label:"WATCH",full:"WATCH — research further"};
+  return{key:"research",label:"RESEARCH",full:"RESEARCH — no structural red flag found"};
+}
+
+/* ---------- memo builder: mirrors build_memo() in src/agent.py ---------- */
+/* responses: {market, info, holders, trending} raw CoinGecko JSON or null;
+   errors: {info, holders, trending} human strings when a call failed.     */
+function buildMemo(mint,res,errors){
+  errors=errors||{};
+  const attrs=((res.market||{}).data||{}).attributes||{};
+  const memo={mint,name:attrs.name||"?",symbol:attrs.symbol||"?",sample:false,
+    facts:[],checks:[],unverified:[],comparables:null,endpoints:[],top10Pct:null,stats:{}};
+  const ep="GET /onchain/networks/solana/tokens/"+mint;
+  const price=num(attrs.price_usd),fdv=num(attrs.fdv_usd),mcap=num(attrs.market_cap_usd);
+  const vol24=num((attrs.volume_usd||{}).h24);
+  const pools=((res.market||{}).included||[]).filter(p=>p.type==="pool").map(p=>p.attributes||{});
+  pools.sort((a,b)=>(num(b.reserve_in_usd)||0)-(num(a.reserve_in_usd)||0));
+  const liquidity=pools.length?num(pools[0].reserve_in_usd):null;
+  const totalReserve=num(attrs.total_reserve_in_usd);
+  let chg24=num((attrs.price_change_percentage||{}).h24);
+  let chgSrc=ep+" .data.attributes.price_change_percentage.h24";
+  if(chg24===null&&pools.length){chg24=num((pools[0].price_change_percentage||{}).h24);
+    chgSrc=ep+"?include=top_pools .included[deepest].attributes.price_change_percentage.h24";}
+  memo.stats={price,fdv,mcap,vol24,chg24,liquidity,totalReserve};
+  memo.facts.push(
+    {label:"Price",value:usd(price),source:ep+" .data.attributes.price_usd"},
+    {label:"FDV",value:usd(fdv),source:ep+" .data.attributes.fdv_usd"},
+    {label:"Market cap",value:mcap?usd(mcap):"not reported by CoinGecko",source:ep+" .data.attributes.market_cap_usd"},
+    {label:"24h volume",value:usd(vol24),source:ep+" .data.attributes.volume_usd.h24"},
+    {label:"24h price change",value:chg24===null?"n/a":(chg24>=0?"+":"")+chg24.toFixed(1)+"%",source:chgSrc},
+    {label:"Deepest pool liquidity",value:usd(liquidity),source:ep+"?include=top_pools .included[].attributes.reserve_in_usd (max)"});
+  if(totalReserve!==null)memo.facts.push({label:"Total pool reserves (all pools)",value:usd(totalReserve),source:ep+" .data.attributes.total_reserve_in_usd"});
+  if(liquidity===null)memo.unverified.push("Pool liquidity (no pools returned with the token).");
+
+  const info=res.info?(((res.info.data||{}).attributes)||{}):null;
+  const iep="GET /onchain/networks/solana/tokens/"+mint+"/info";
+  if(!info)memo.unverified.push("Token info / authorities / GT Score ("+(errors.info||"request failed")+").");
+  const gt=info?num(info.gt_score):null;
+  memo.stats.gt=gt;
+  memo.facts.push({label:"GT Score",value:gt===null?"not reported":gt.toFixed(0)+"/100",source:iep+" .data.attributes.gt_score"});
+  for(const [label,key] of [["Mint authority","mint_authority"],["Freeze authority","freeze_authority"]]){
+    if(!info){memo.checks.push({name:label,verdict:"UNKNOWN",points:10,detail:"could not fetch token info",source:iep});continue;}
+    const live=authorityLive(info[key]);
+    if(live===null){memo.checks.push({name:label,verdict:"UNKNOWN",points:10,
+      detail:"field absent from CoinGecko response — not assumed revoked",source:iep+" .data.attributes."+key});}
+    else if(live&&STABLECOIN_MINTS.has(mint)){memo.checks.push({name:label,verdict:"WARN",points:5,
+      detail:"issuer-controlled by design (regulated stablecoin) — you trust the issuer, not the contract",source:iep+" .data.attributes."+key});}
+    else memo.checks.push({name:label,verdict:live?"FAIL":"PASS",points:live?25:0,
+      detail:live?("still live — supply can be "+(key==="mint_authority"?"inflated":"frozen")+" by its holder"):'revoked / not set (API reports "no")',
+      source:iep+" .data.attributes."+key});
+  }
+  if(info){
+    const hp=String(info.is_honeypot||"").trim().toLowerCase();
+    if(hp==="yes")memo.checks.push({name:"Honeypot flag",verdict:"FAIL",points:30,detail:"CoinGecko flags this token as a honeypot",source:iep+" .data.attributes.is_honeypot"});
+    else memo.facts.push({label:"Honeypot flag",value:hp||"not reported",source:iep+" .data.attributes.is_honeypot"});
+    const dev=num(info.developer_holding_percentage);
+    if(dev!==null){const pts=dev>10?15:dev>5?7:0;
+      memo.checks.push({name:"Developer holding",verdict:pts?"WARN":"PASS",points:pts,
+        detail:"developer wallet holds "+dev.toFixed(2)+"% of supply",source:iep+" .data.attributes.developer_holding_percentage"});}
+    const hi=info.holders||{};
+    if(hi&&hi.count!=null){memo.facts.push({label:"Holder count",value:Number(hi.count).toLocaleString("en-US"),source:iep+" .data.attributes.holders.count"});memo.stats.holderCount=Number(hi.count);}
+  }
+  const reserveForRatio=totalReserve!==null?totalReserve:liquidity;
+  if(reserveForRatio!==null&&fdv){
+    const ratio=reserveForRatio/fdv;
+    let pts=ratio<0.02?25:ratio<0.05?12:0;
+    let detail="onchain pool reserves hold "+(ratio*100).toFixed(1)+"% of FDV — DEX exit depth is "+(pts?"thin":"adequate")+" relative to valuation";
+    if(pts===25&&mcap&&mcap>100000000){pts=12;detail+="; capped at WARN because market cap > $100M and CEX liquidity is not in onchain reserves";}
+    memo.checks.push({name:"Liquidity vs FDV",verdict:pts===25?"FAIL":pts?"WARN":"PASS",points:pts,detail,source:"derived: total_reserve_in_usd / fdv_usd (both above)"});
+  }
+  if(vol24!==null&&liquidity){
+    const turn=vol24/liquidity,pts=turn>5?15:0;
+    memo.checks.push({name:"Volume / liquidity (24h)",verdict:pts?"WARN":"PASS",points:pts,
+      detail:turn.toFixed(1)+"x turnover — "+(pts?"wash-trade-like churn":"within normal range"),source:"derived: volume_usd.h24 / reserve_in_usd"});
+  }
+  if(gt!==null){const pts=gt<40?15:gt<60?7:0;
+    memo.checks.push({name:"GT Score band",verdict:pts?"WARN":"PASS",points:pts,detail:gt.toFixed(0)+"/100",source:iep+" .data.attributes.gt_score"});}
+
+  let top10=null,labelled=0;
+  if(res.holders){
+    const hs=(((res.holders.data||{}).attributes||{}).holders)||[];
+    const pcts=hs.slice(0,10).map(h=>num(h.percentage)).filter(p=>p!==null);
+    labelled=hs.slice(0,10).filter(h=>h.label).length;
+    if(pcts.length)top10=pcts.reduce((a,b)=>a+b,0);
+  }else if(errors.holders){
+    memo.unverified.push("Top-holders endpoint ("+errors.holders+"); fell back to token-info distribution.");
+  }
+  if(top10===null&&info&&info.holders&&typeof info.holders==="object"){
+    const dist=info.holders.distribution_percentage||{};
+    top10=num(dist.top_10);
+  }
+  memo.top10Pct=top10;
+  if(top10!==null){
+    let pts=top10>50?20:top10>35?10:0;
+    let note=labelled?" ("+labelled+" of the top 10 are labelled pool/exchange wallets)":"";
+    const hc=memo.stats.holderCount;
+    if(pts===20&&hc&&hc>100000){pts=10;note+="; capped at WARN for 100k+ holders (treasury/vesting likely in top 10)";}
+    memo.checks.push({name:"Top-10 holder concentration",verdict:pts===20?"FAIL":pts?"WARN":"PASS",points:pts,
+      detail:"top 10 wallets hold "+top10.toFixed(1)+"% of supply"+note,
+      source:"GET /onchain/networks/solana/tokens/"+mint+"/top_holders"});
+  }else{
+    memo.unverified.push("Holder concentration (no percentages returned).");
+    memo.checks.push({name:"Top-10 holder concentration",verdict:"UNKNOWN",points:5,
+      detail:"not fetched — score includes +5 uncertainty points",source:"top_holders endpoint"});
+  }
+
+  if(res.trending){
+    const multiples=[];
+    for(const p of (res.trending.data||[])){
+      const a=p.attributes||{},liq=num(a.reserve_in_usd),pfdv=num(a.fdv_usd);
+      if(liq&&pfdv&&liq>10000)multiples.push(pfdv/liq);
+    }
+    if(multiples.length>=4&&liquidity){
+      multiples.sort((a,b)=>a-b);
+      const q=quartilesExclusive(multiples),med=median(multiples);
+      memo.comparables={peers:multiples.length,median_multiple:Math.round(med*100)/100,
+        p25_multiple:Math.round(q[0]*100)/100,p75_multiple:Math.round(q[2]*100)/100,
+        implied_fdv_band_usd:[Math.round(liquidity*q[0]),Math.round(liquidity*q[2])],
+        implied_fdv_median_usd:Math.round(liquidity*med),actual_fdv_usd:fdv,
+        source:"GET /onchain/networks/solana/trending_pools .data[].attributes.{fdv_usd,reserve_in_usd}"};
+    }else memo.unverified.push("Comparables band (too few liquid trending peers returned).");
+  }else memo.unverified.push("Comparables band ("+(errors.trending||"request failed")+").");
+
+  memo.risk_score=Math.min(100,memo.checks.reduce((a,c)=>a+c.points,0));
+  memo.verdict=verdictFor(memo.risk_score).full;
+  return memo;
+}
+
+/* ---------- rendering (pure string builders) ---------- */
+function gaugeSVG(score){
+  const v=verdictFor(score);
+  const color=v.key==="avoid"?"#a8322a":v.key==="watch"?"#8a5d0e":"#17663f";
+  const r=78,cx=100,cy=96,len=Math.PI*r,filled=len*Math.min(100,Math.max(0,score))/100;
+  return '<svg width="200" height="118" viewBox="0 0 200 118" role="img" aria-label="Risk score '+score+' out of 100">'
+    +'<path d="M '+(cx-r)+' '+cy+' A '+r+' '+r+' 0 0 1 '+(cx+r)+' '+cy+'" fill="none" stroke="#c3cdbb" stroke-width="15" stroke-linecap="round"/>'
+    +'<path d="M '+(cx-r)+' '+cy+' A '+r+' '+r+' 0 0 1 '+(cx+r)+' '+cy+'" fill="none" stroke="'+color+'" stroke-width="15" stroke-linecap="round" stroke-dasharray="'+filled.toFixed(1)+' '+len.toFixed(1)+'"/>'
+    +'<text x="22" y="114" fill="#b9c6b4" font-size="11" font-weight="700">0 safer</text>'
+    +'<text x="142" y="114" fill="#b9c6b4" font-size="11" font-weight="700">100 riskier</text></svg>';
+}
+function factVal(memo,label){const f=(memo.facts||[]).find(f=>f.label===label);return f?f.value:"n/a";}
+function factSrc(memo,label){const f=(memo.facts||[]).find(f=>f.label===label);return f?f.source:"";}
+function displayPrice(memo){return esc(factVal(memo,"Price"));}
+function top10Of(memo){
+  if(memo.top10Pct!=null)return memo.top10Pct;
+  const c=(memo.checks||[]).find(c=>c.name.indexOf("Top-10")===0);
+  const m=c&&/hold ([\d.]+)%/.exec(c.detail||"");
+  return m?parseFloat(m[1]):null;
+}
+function bandHTML(memo){
+  const c=memo.comparables;if(!c)return "";
+  const lo=c.implied_fdv_band_usd[0],hi=c.implied_fdv_band_usd[1],med=c.implied_fdv_median_usd,act=c.actual_fdv_usd;
+  const vals=[lo,hi,med,act].filter(v=>v&&v>0);
+  const min=Math.log10(Math.min.apply(null,vals))*0.98,max=Math.log10(Math.max.apply(null,vals))*1.02;
+  const pos=v=>Math.max(0,Math.min(100,(Math.log10(v)-min)/(max-min)*100));
+  return '<h4>Calibrated comparables — FDV band'+(act&&act>100000000?' · large-cap, scale only':'')+'</h4>'
+    +'<p style="color:var(--muted);font-size:14.5px;margin:0">Peer set: <b style="color:var(--text)">'+c.peers+' tokens</b> behind trending Solana pools. The market pays a median <b style="color:var(--text)">'+c.median_multiple+'x</b> FDV/liquidity (p25 '+c.p25_multiple+'x – p75 '+c.p75_multiple+'x). At this token\'s deepest-pool liquidity that implies FDV <b style="color:var(--text)">'+usd(lo)+' – '+usd(hi)+'</b> (median '+usd(med)+'), vs actual FDV <b style="color:var(--text)">'+usd(act)+'</b>.</p>'
+    +'<div class="band" role="img" aria-label="Implied FDV band '+usd(lo)+' to '+usd(hi)+', median '+usd(med)+', actual FDV '+usd(act)+' (log scale)">'
+    +'<div class="band-track"></div>'
+    +'<div class="band-range" style="left:'+pos(lo).toFixed(1)+'%;width:'+Math.max(1.5,pos(hi)-pos(lo)).toFixed(1)+'%"></div>'
+    +'<div class="band-marker" style="left:'+pos(med).toFixed(1)+'%"></div><div class="band-tag" style="left:'+pos(med).toFixed(1)+'%">median '+usd(med)+'</div>'
+    +(act?'<div class="band-marker actual" style="left:'+pos(act).toFixed(1)+'%"></div><div class="band-tag actual" style="left:'+pos(act).toFixed(1)+'%">actual '+usd(act)+'</div>':"")
+    +'</div><div class="band-scale"><span>'+usd(Math.pow(10,min))+'</span><span>log scale</span><span>'+usd(Math.pow(10,max))+'</span></div>'
+    +(act&&act>100000000
+      ?'<div class="comp-note"><b>Large-cap — read with care.</b> Peers are trending long-tail pools; at this FDV the band is a scale reference only and understates fair value for CEX-heavy tokens. Comparables are not scored.</div>'
+      :'<p style="color:var(--muted);font-size:13px">Peers are trending long-tail pools. Comparables are shown for scale and are not scored.</p>')
+    +'';
+}
+function holderHTML(memo){
+  const t=top10Of(memo);if(t===null)return "";
+  const rest=Math.max(0,100-t);
+  return '<h4>Holder concentration</h4>'
+    +'<div class="bar-track" role="img" aria-label="Top 10 wallets hold '+t.toFixed(1)+'% of supply; all other holders '+rest.toFixed(1)+'%">'
+    +'<div class="bar-top10" style="width:'+Math.min(100,t).toFixed(1)+'%"></div><div class="bar-rest" style="width:'+rest.toFixed(1)+'%"></div></div>'
+    +'<div class="legend"><span><span class="dot" style="background:var(--ochre)"></span>Top 10 wallets · <b style="color:var(--text)">'+t.toFixed(1)+'%</b></span>'
+    +'<span><span class="dot" style="background:var(--accent)"></span>Everyone else · '+rest.toFixed(1)+'%</span></div>'
+    +'<p style="color:var(--muted);font-size:13px;margin:8px 0 0">Top-10 often includes pool, exchange, treasury and vesting wallets — concentration is a flag to investigate, not proof of a dump setup.</p>';
+}
+function renderMemo(memo,meta){
+  meta=meta||{};
+  const score=memo.risk_score,v=verdictFor(score);
+  const chg=factVal(memo,"24h price change");
+  const chgCls=chg.indexOf("-")===0?"neg":chg.indexOf("+")===0?"pos":"";
+  const banner=memo.sample
+    ?'<span class="sample-banner">SAMPLE — real CoinGecko data captured '+SAMPLE_DATE+', not live</span>'
+    :'<span class="live-banner">LIVE — fetched just now from CoinGecko</span>';
+  /* numbered citations: full endpoint+field list lives in Sources below,
+     so figures stay traceable without raw URLs crowding every row */
+  const sources=[];
+  const ref=src=>{if(!src)return "";let i=sources.indexOf(src);if(i<0){sources.push(src);i=sources.length-1;}
+    return '<sup class="ref" title="'+esc(src)+'">['+(i+1)+']</sup>';};
+  const stats=[
+    ["Price",displayPrice(memo),factSrc(memo,"Price"),""],
+    ["FDV",esc(factVal(memo,"FDV")),factSrc(memo,"FDV"),""],
+    ["Deepest pool liquidity",esc(factVal(memo,"Deepest pool liquidity")),factSrc(memo,"Deepest pool liquidity"),""],
+    ["24h change",esc(chg),factSrc(memo,"24h price change"),chgCls]
+  ].map(s=>'<div class="stat"><div class="k">'+s[0]+'</div><div class="v '+s[3]+'">'+s[1]+ref(s[2])+'</div></div>').join("");
+  const counts={PASS:0,WARN:0,FAIL:0,UNKNOWN:0};
+  (memo.checks||[]).forEach(c=>{if(counts[c.verdict]!=null)counts[c.verdict]++;});
+  const drivers=(memo.checks||[]).filter(c=>c.points>0).sort((a,b)=>b.points-a.points);
+  const breakdown=drivers.length
+    ?'<div class="drivers"><h4>Where the '+score+' risk points come from</h4>'
+      +'<div class="breakdown" role="img" aria-label="Risk breakdown: '+esc(drivers.map(c=>c.name+" +"+c.points).join(", "))+'">'
+      +drivers.map(c=>'<span class="seg-'+esc(c.verdict)+'" style="width:'+c.points+'%"></span>').join("")+'</div>'
+      +'<p>'+drivers.map(c=>'<b>'+esc(c.name)+'</b> +'+c.points).join(' &nbsp;·&nbsp; ')
+      +' &nbsp;—&nbsp; the remaining '+(100-score)+' points are headroom: checks that passed add nothing.</p></div>'
+    :'<div class="drivers"><h4>Where the risk points come from</h4><p><b>None.</b> Every structural check passed; the score is 0.</p></div>';
+  const checks=(memo.checks||[]).map(c=>
+    '<div class="check '+esc(c.verdict)+'"><span class="badge '+esc(c.verdict)+'">'+esc(c.verdict)+'</span>'
+    +'<div><div class="nm">'+esc(c.name)+ref(c.source)+'</div><div class="dt">'+esc(c.detail)+'</div></div>'
+    +'<div class="pts'+(c.points?"":" zero")+'">+'+c.points+' pts'
+    +(c.points?'<div class="pts-bar"><span style="width:'+Math.min(100,c.points/30*100)+'%"></span></div>':"")+'</div></div>').join("");
+  const facts=(memo.facts||[]).map(f=>
+    '<div class="fact"><div class="fl">'+esc(f.label)+'</div>'
+    +'<div class="fv">'+(f.label==="Price"?displayPrice(memo):esc(f.value))+ref(f.source)+'</div></div>').join("");
+  if(memo.comparables&&memo.comparables.source)ref(memo.comparables.source);
+  const unv=(memo.unverified&&memo.unverified.length)
+    ?'<div class="unverified" style="margin-top:22px"><h4>Could not verify</h4><ul style="margin:0;padding-left:18px">'
+      +memo.unverified.map(u=>"<li>"+esc(u)+"</li>").join("")+"</ul>"
+      +'<p style="color:var(--muted);font-size:13px;margin:10px 0 0">Uncertainty is scored, not hidden: UNKNOWN checks add points above.</p></div>'
+    :'<div class="unverified" style="margin-top:22px"><h4>Could not verify</h4><p style="color:var(--muted);margin:0;font-size:14px">Nothing — every planned source returned data for this memo.</p></div>';
+  const eps=(memo.endpoints&&memo.endpoints.length?memo.endpoints:memo.endpoints_used)||[];
+  const explorer='https://explorer.solana.com/address/'+encodeURIComponent(memo.mint);
+  return '<article class="memo" aria-label="Due-diligence memo for '+esc(memo.name)+'">'
+    +'<div class="memo-top"><div class="memo-head"><div>'+banner
+    +'<h3>'+esc(memo.name)+' <span style="color:#b9c6b4">('+esc(memo.symbol)+')</span></h3>'
+    +'<div class="mint">'+esc(memo.mint)+' · Solana · <a href="'+explorer+'" rel="noopener" style="color:#9fe3bd">Solana Explorer</a></div>'
+    +'<div class="verdict-stamp '+v.key+'">'+esc(v.label)+'</div>'
+    +'<p class="memo-sub">'+esc((memo.verdict||v.full).replace(/^[A-Z]+ ?—? ?/,"")||"")
+    +' Risk points are itemised below and re-add by hand to the total. Research tooling, not investment advice.'
+    +(meta.note?" "+esc(meta.note):"")+'</p>'
+    +'<div class="counts"><span class="count">'+counts.PASS+' PASS</span>'
+    +(counts.WARN?'<span class="count">'+counts.WARN+' WARN</span>':"")
+    +(counts.FAIL?'<span class="count">'+counts.FAIL+' FAIL</span>':"")
+    +(counts.UNKNOWN?'<span class="count">'+counts.UNKNOWN+' UNKNOWN</span>':"")
+    +'<span class="count">'+(memo.checks||[]).length+' checks</span></div></div>'
+    +'<div class="score-block">'+gaugeSVG(score)
+    +'<div><div class="gauge-num">'+score+'<small>/100</small></div>'
+    +'<div class="gauge-label">Risk score · lower is safer</div></div></div></div></div>'
+    +'<div class="memo-body">'
+    +'<div class="stats">'+stats+'</div>'
+    +breakdown
+    +'<div class="memo-cols"><div><h4 class="sec-title">Structural checks</h4>'+checks+holderHTML(memo)+'</div>'
+    +'<div><h4 class="sec-title">Facts</h4>'+facts
+    +'<p style="color:var(--muted);font-size:12.5px;margin:12px 0 0">Bracketed numbers cite the exact CoinGecko endpoint and field — full list under Sources.</p></div></div>'
+    +bandHTML(memo)+unv
+    +'<details class="sources"><summary>Sources &amp; endpoints ('+sources.length+' citations, '+eps.length+' endpoints)</summary>'
+    +'<ol>'+sources.map(src=>'<li><code>'+esc(src)+'</code></li>').join("")+'</ol>'
+    +(eps.length?'<p style="color:var(--muted);font-size:12.5px;margin:12px 0 4px"><b style="color:var(--text)">Endpoints called</b></p><ul style="margin:0;padding-left:18px">'
+      +eps.map(e=>"<li><code>GET "+esc(e)+"</code></li>").join("")+"</ul>":"")
+    +'</details>'
+    +'<div class="memo-actions"><button class="btn small" type="button" data-action="copy">Copy memo as Markdown</button>'
+    +'<button class="btn small ghost" type="button" data-action="download">Download JSON</button></div>'
+    +'<p style="color:var(--faint);font-size:12.5px;margin:16px 0 0">Data: CoinGecko API (coingecko.com/en/api), attributed per CoinGecko brand guidelines.</p>'
+    +'</div></article>';
+}
+function memoMarkdown(memo){
+  const lines=["# Due-diligence memo — "+memo.name+" ("+memo.symbol+")","",
+    "`"+memo.mint+"` · Solana"+(memo.sample?" · SAMPLE DATA (real CoinGecko data captured "+SAMPLE_DATE+", not live)":""),"",
+    "## Verdict: "+memo.verdict+"  (risk score "+memo.risk_score+"/100, lower is safer)","",
+    "## Facts (every figure traceable)"];
+  for(const f of memo.facts)lines.push("- **"+f.label+":** "+f.value+"  \n  source: `"+f.source+"`");
+  lines.push("","## Structural checks","| Check | Verdict | Risk pts | Detail |","|---|---|---|---|");
+  for(const c of memo.checks)lines.push("| "+c.name+" | "+c.verdict+" | +"+c.points+" | "+c.detail+" |");
+  if(memo.comparables){const c=memo.comparables;
+    lines.push("","## Calibrated comparables",
+      c.peers+" trending peers, median "+c.median_multiple+"x FDV/liquidity (p25 "+c.p25_multiple+"x – p75 "+c.p75_multiple+"x); implied FDV "+usd(c.implied_fdv_band_usd[0])+" – "+usd(c.implied_fdv_band_usd[1])+" vs actual "+usd(c.actual_fdv_usd)+".",
+      "source: `"+c.source+"`");}
+  if(memo.unverified&&memo.unverified.length){lines.push("","## Could not verify");for(const u of memo.unverified)lines.push("- "+u);}
+  lines.push("","Data: CoinGecko API. Research tooling, not investment advice.");
+  return lines.join("\n");
+}
+function skeletonHTML(){
+  return '<div class="memo" aria-busy="true"><p style="color:var(--muted);margin:0 0 18px"><b style="color:var(--text)">Scouting…</b> calling CoinGecko (market, info, holders, trending peers).</p>'
+    +'<div class="skel" style="height:34px;width:55%;margin-bottom:14px"></div>'
+    +'<div class="skel" style="height:18px;width:80%;margin-bottom:22px"></div>'
+    +'<div class="stats">'+'<div class="skel" style="height:86px"></div>'.repeat(4)+'</div>'
+    +'<div class="skel" style="height:16px;margin-bottom:12px"></div><div class="skel" style="height:16px;width:92%;margin-bottom:12px"></div><div class="skel" style="height:16px;width:84%"></div></div>';
+}
+function friendlyError(kind,detail){
+  const map={
+    mint:["That doesn't look like a Solana mint","A mint is a base58 address of 32–44 characters (no 0, O, I or l). Check for a truncated paste or a wallet address instead of a token mint — then try again."],
+    nokey:["Add your CoinGecko API key","Live analysis calls CoinGecko directly from your browser with your own key. No key handy? Open the Demo samples tab for full memos with no key at all."],
+    badkey:["CoinGecko rejected that key","Check the key was copied completely and that Key type matches it (Analyst/Pro keys use pro-api.coingecko.com; free Demo keys use api.coingecko.com). Your key was not sent anywhere except CoinGecko."],
+    notfound:["Token not found on Solana","CoinGecko has no Solana token for that mint. Double-check the mint address — look-alike tokens copy names and symbols, so the mint is the only identity that matters."],
+    rate:["Rate limited by CoinGecko (429)","Your key's minute quota is used up. Wait about a minute and run it again — a memo takes 4 calls. Demo samples keep working meanwhile."],
+    network:["Could not reach CoinGecko","Network failure, a blocked request, or a browser/CORS refusal. Check your connection and key type, then retry. If it persists, the CLI agent runs the same checks without browser limits."],
+    http:["CoinGecko returned an error","The request reached CoinGecko but did not succeed. Retry in a moment; if it persists, check your plan's endpoint access."]
+  };
+  const m=map[kind]||map.http;
+  return {title:m[0],body:m[1]+(detail?" ("+detail+")":"")};
+}
+
+/* ---------- browser app ---------- */
+let currentMemo=null;
+function sampleBySymbol(sym){return SAMPLES.find(s=>String(s.symbol).toUpperCase()===sym.toUpperCase());}
+function showAlert(kind,detail){
+  const el=document.getElementById("alert");if(!el)return;
+  if(!kind){el.innerHTML="";return;}
+  const e=friendlyError(kind,detail);
+  el.innerHTML='<div class="alert error" role="alert"><b>'+esc(e.title)+'</b><p>'+esc(e.body)+'</p></div>';
+}
+function showMemo(memo,meta){
+  currentMemo=memo;
+  document.getElementById("result").innerHTML=renderMemo(memo,meta);
+  document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function showSample(sym){
+  const s=sampleBySymbol(sym);if(!s)return;
+  const memo=JSON.parse(JSON.stringify(s));memo.sample=true;memo.endpoints=s.endpoints_used||[];
+  showAlert(null);showMemo(memo,{note:"Bundled sample — run Live analysis for current data."});
+}
+async function cgGet(cfg,key,path){
+  let resp;
+  try{resp=await fetch(cfg.base+path,{headers:{[cfg.header]:key,"accept":"application/json"}});}
+  catch(e){const err=new Error("network");err.kind="network";throw err;}
+  if(!resp.ok){const err=new Error("HTTP "+resp.status);
+    err.kind=resp.status===401||resp.status===403?"badkey":resp.status===404?"notfound":resp.status===429?"rate":"http";
+    err.status=resp.status;throw err;}
+  return resp.json();
+}
+async function runLive(mint,key,type){
+  const cfg=BASES[type]||BASES.pro;
+  const base="/onchain/networks/solana/tokens/"+mint;
+  // Market first: a 404/bad key here is a hard, human error. The rest degrade.
+  const market=await cgGet(cfg,key,base+"?include=top_pools");
+  const endpoints=[base+"?include=top_pools"];
+  const settle=async(path)=>{
+    endpoints.push(path);
+    try{return{data:await cgGet(cfg,key,path)};}
+    catch(e){return{error:e.kind==="rate"?"rate limited (429)":e.kind==="badkey"?"HTTP "+(e.status||"")+" — endpoint may need a higher plan":"request failed ("+(e.status||e.kind)+")"};}
+  };
+  const [info,holders,trending]=await Promise.all([
+    settle(base+"/info"),settle(base+"/top_holders"),settle("/onchain/networks/solana/trending_pools")]);
+  const memo=buildMemo(mint,
+    {market,info:info.data||null,holders:holders.data||null,trending:trending.data||null},
+    {info:info.error,holders:holders.error,trending:trending.error});
+  memo.endpoints=endpoints;
+  return memo;
+}
+function init(){
+  // sample verdict rows (table pattern, tap opens full memo)
+  const order=["SOL","JUP","BONK","USDC"];
+  const rows=document.getElementById("sample-rows");
+  for(const sym of order){
+    const s=sampleBySymbol(sym);if(!s)continue;
+    const v=verdictFor(s.risk_score);
+    rows.insertAdjacentHTML("beforeend",
+      '<tr data-demo="'+esc(s.symbol)+'" tabindex="0" role="button" aria-label="Open sample memo for '+esc(s.name)+'">'
+      +'<td><span class="sym">'+esc(s.symbol)+'</span> <span class="nm">'+esc(s.name)+'</span></td>'
+      +'<td><span class="pill '+v.key+'">'+v.label+'</span></td>'
+      +'<td class="n" style="text-align:right"><span class="score-chip" style="color:'+(v.key==="watch"?"var(--ochre)":"var(--accent)")+'">'+s.risk_score+'<small>/100</small></span></td>'
+      +'<td class="n hide-m" style="text-align:right">'+esc(factVal(s,"Price"))+'</td>'
+      +'<td class="n hide-m" style="text-align:right">'+esc(factVal(s,"FDV"))+'</td></tr>');
+  }
+  // tabs
+  const tabLive=document.getElementById("tab-live"),tabDemo=document.getElementById("tab-demo");
+  function setTab(live){
+    tabLive.setAttribute("aria-selected",live);tabDemo.setAttribute("aria-selected",!live);
+    document.getElementById("panel-live").hidden=!live;
+    document.getElementById("panel-demo").hidden=live;
+  }
+  tabLive.addEventListener("click",()=>setTab(true));
+  tabDemo.addEventListener("click",()=>setTab(false));
+  document.querySelectorAll("[data-demo]").forEach(b=>b.addEventListener("click",()=>{
+    setTab(false);showSample(b.getAttribute("data-demo"));
+    document.getElementById("analyzer").scrollIntoView({behavior:"smooth"});
+  }));
+  document.querySelectorAll("tr[data-demo]").forEach(r=>r.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();r.click();}}));
+  document.querySelectorAll("[data-fill]").forEach(b=>b.addEventListener("click",()=>{
+    document.getElementById("mint").value=b.getAttribute("data-fill");
+    document.getElementById("apikey").focus();
+  }));
+  // key: sessionStorage only
+  const keyInput=document.getElementById("apikey"),typeSel=document.getElementById("keytype");
+  try{
+    const saved=sessionStorage.getItem("lts_cg_key"),savedType=sessionStorage.getItem("lts_cg_type");
+    if(saved)keyInput.value=saved;
+    if(savedType)typeSel.value=savedType;
+  }catch(e){/* storage unavailable: in-memory only */}
+  document.getElementById("forget-key").addEventListener("click",()=>{
+    keyInput.value="";
+    try{sessionStorage.removeItem("lts_cg_key");sessionStorage.removeItem("lts_cg_type");}catch(e){}
+    showAlert(null);
+    document.getElementById("alert").innerHTML='<div class="alert info" role="status"><b>Key forgotten.</b><p>Removed from this tab. Nothing was ever sent anywhere except CoinGecko.</p></div>';
+  });
+  // copy / download (delegated; result re-renders)
+  document.getElementById("result").addEventListener("click",async(ev)=>{
+    const btn=ev.target.closest("[data-action]");if(!btn||!currentMemo)return;
+    if(btn.getAttribute("data-action")==="copy"){
+      try{await navigator.clipboard.writeText(memoMarkdown(currentMemo));btn.textContent="Copied ✓";}
+      catch(e){btn.textContent="Copy failed — select manually";}
+      setTimeout(()=>{btn.textContent="Copy memo as Markdown";},2200);
+    }else{
+      const blob=new Blob([JSON.stringify(currentMemo,null,2)],{type:"application/json"});
+      const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+      a.download="longtail-scout-"+String(currentMemo.symbol).toLowerCase()+"-memo.json";a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    }
+  });
+  // live submit
+  document.getElementById("live-form").addEventListener("submit",async(ev)=>{
+    ev.preventDefault();showAlert(null);
+    const mint=document.getElementById("mint").value.trim();
+    const key=keyInput.value.trim(),type=typeSel.value;
+    if(!isValidMint(mint)){showAlert("mint");document.getElementById("mint").focus();return;}
+    if(!key){showAlert("nokey");keyInput.focus();return;}
+    try{sessionStorage.setItem("lts_cg_key",key);sessionStorage.setItem("lts_cg_type",type);}catch(e){}
+    const btn=document.getElementById("run-btn");
+    btn.disabled=true;btn.textContent="Scouting…";
+    document.getElementById("result").innerHTML=skeletonHTML();
+    try{
+      const memo=await runLive(mint,key,type);
+      showMemo(memo,{note:"Fetched "+new Date().toUTCString()+"."});
+    }catch(e){
+      document.getElementById("result").innerHTML='<div class="empty"><b style="color:var(--text)">No memo produced</b><p style="margin:6px auto 0;max-width:34em">Nothing was guessed to fill the gap. Fix the issue above and run it again — or open a demo sample meanwhile.</p></div>';
+      showAlert(e.kind||"http",e.status?"HTTP "+e.status:"");
+    }finally{btn.disabled=false;btn.textContent="Run due diligence";}
+  });
+  // deep link: ?mint=... prefills (never auto-runs, never carries a key)
+  const q=new URLSearchParams(location.search).get("mint");
+  if(q&&isValidMint(q))document.getElementById("mint").value=q;
+}
+if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",init);
+if(typeof module!=="undefined"&&module.exports){
+  module.exports={usd,isValidMint,authorityLive,quartilesExclusive,median,verdictFor,buildMemo,renderMemo,memoMarkdown,friendlyError,SAMPLES};
+}
+</script>
+<script>window.addEventListener('load',function(){showMemo({"mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", "name": "Bonk", "symbol": "Bonk", "sample_data": false, "verdict": "WATCH \u2014 research further", "risk_score": 29, "facts": [{"label": "Price", "value": "$0.000001931", "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 .data.attributes.price_usd"}, {"label": "FDV", "value": "$169.91M", "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 .data.attributes.fdv_usd"}, {"label": "Market cap", "value": "$169.91M", "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 .data.attributes.market_cap_usd"}, {"label": "24h volume", "value": "$247.4K", "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 .data.attributes.volume_usd.h24"}, {"label": "24h price change", "value": "+4.7%", "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include=top_pools .included[deepest].attributes.price_change_percentage.h24"}, {"label": "Deepest pool liquidity", "value": "$193.5K", "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include=top_pools .included[].attributes.reserve_in_usd (max)"}, {"label": "Total pool reserves (all pools)", "value": "$1.30M", "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 .data.attributes.total_reserve_in_usd"}, {"label": "GT Score", "value": "55/100", "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.gt_score"}, {"label": "Honeypot flag", "value": "unknown \u2014 not verified", "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.is_honeypot"}, {"label": "Holder count", "value": "1,015,297", "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.holders.count"}], "checks": [{"name": "Mint authority", "verdict": "PASS", "points": 0, "detail": "revoked / not set (API reports \"no\")", "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.mint_authority"}, {"name": "Freeze authority", "verdict": "PASS", "points": 0, "detail": "revoked / not set (API reports \"no\")", "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.freeze_authority"}, {"name": "Developer holding", "verdict": "PASS", "points": 0, "detail": "developer wallet holds 0.00% of supply", "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.developer_holding_percentage"}, {"name": "Liquidity vs FDV", "verdict": "WARN", "points": 12, "detail": "onchain pool reserves hold 0.8% of FDV \u2014 DEX exit depth is thin relative to valuation; capped at WARN because market cap > $100M and CEX liquidity is not in onchain reserves", "source": "derived: total_reserve_in_usd / fdv_usd (both above)"}, {"name": "Volume / liquidity (24h)", "verdict": "PASS", "points": 0, "detail": "1.3x turnover \u2014 within normal range", "source": "derived: volume_usd.h24 / reserve_in_usd"}, {"name": "GT Score band", "verdict": "WARN", "points": 7, "detail": "55/100", "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.gt_score"}, {"name": "Top-10 holder concentration", "verdict": "WARN", "points": 10, "detail": "top 10 wallets hold 40.4% of supply (1 of the top 10 are labelled pool/exchange wallets)", "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders"}], "comparables": {"peers": 20, "median_multiple": 7.65, "p25_multiple": 4.17, "p75_multiple": 14.63, "implied_fdv_band_usd": [807817, 2831799], "implied_fdv_median_usd": 1481170, "actual_fdv_usd": 169905271.982103, "source": "GET /onchain/networks/solana/trending_pools .data[].attributes.{fdv_usd,reserve_in_usd}"}, "unverified": ["Honeypot flag (CoinGecko did not report yes/no for this token)."], "endpoints_used": ["/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include=top_pools", "/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info", "/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders", "/onchain/networks/solana/trending_pools"], "solana_explorer": "https://explorer.solana.com/address/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", "sample": false, "endpoints": ["/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include=top_pools", "/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info", "/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders", "/onchain/networks/solana/trending_pools"]},{note:'Live scan 12 Dec 2026 (11:15 WIB) via CoinGecko API.'});});</script></body>
+</html>

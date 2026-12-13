@@ -1,0 +1,1597 @@
+{
+  "generated_utc": "2026-12-12T04:46:35+00:00",
+  "method": "Labelled separation study, features measured post-outcome via CoinGecko onchain API (current state). NOT a predictive backtest: no point-in-time launch features are available from the API, and the survivor rule selects on pool liquidity, which the score also measures (leakage). AUC is a sanity check on separation between labelled extremes.",
+  "rug_label_source": "https://rugpullradar.online/rug/solana/{mint}",
+  "survivor_rule": "base tokens of Solana pools >=90 days old with >=$1M reserves, megafilter page 1, deduped: /onchain/pools/megafilter?page=1&networks=solana&pool_created_hour_min=2160&reserve_in_usd_min=1000000&include=base_token,quote_token",
+  "rug": {
+    "n": 13,
+    "min": 52,
+    "p25": 52.0,
+    "median": 52,
+    "p75": 52.0,
+    "max": 67,
+    "mean": 53.2
+  },
+  "survivor": {
+    "n": 18,
+    "min": 0,
+    "p25": 21.5,
+    "median": 33.5,
+    "p75": 47.75,
+    "max": 70,
+    "mean": 33.9
+  },
+  "auc_full_score": 0.842,
+  "auc_structural_points_only": 0.594,
+  "confusion_at_verdict_bands": [
+    {
+      "threshold": 25,
+      "rug_flagged": 13,
+      "rug_total": 13,
+      "survivor_flagged": 10,
+      "survivor_total": 18
+    },
+    {
+      "threshold": 50,
+      "rug_flagged": 13,
+      "rug_total": 13,
+      "survivor_flagged": 4,
+      "survivor_total": 18
+    }
+  ],
+  "per_check": {
+    "Developer holding": {
+      "RUG": {
+        "present_in": "13/13",
+        "mean_points_when_present": 5.8
+      },
+      "SURVIVOR": {
+        "present_in": "18/18",
+        "mean_points_when_present": 1.1
+      }
+    },
+    "Freeze authority": {
+      "RUG": {
+        "present_in": "13/13",
+        "mean_points_when_present": 9.2
+      },
+      "SURVIVOR": {
+        "present_in": "18/18",
+        "mean_points_when_present": 3.9
+      }
+    },
+    "GT Score band": {
+      "RUG": {
+        "present_in": "13/13",
+        "mean_points_when_present": 14.4
+      },
+      "SURVIVOR": {
+        "present_in": "18/18",
+        "mean_points_when_present": 1.2
+      }
+    },
+    "Honeypot flag": {
+      "RUG": {
+        "present_in": "13/13",
+        "mean_points_when_present": 0
+      },
+      "SURVIVOR": {
+        "present_in": "18/18",
+        "mean_points_when_present": 0
+      }
+    },
+    "Liquidity vs FDV": {
+      "RUG": {
+        "present_in": "13/13",
+        "mean_points_when_present": 13
+      },
+      "SURVIVOR": {
+        "present_in": "18/18",
+        "mean_points_when_present": 7.4
+      }
+    },
+    "Mint authority": {
+      "RUG": {
+        "present_in": "13/13",
+        "mean_points_when_present": 9.2
+      },
+      "SURVIVOR": {
+        "present_in": "18/18",
+        "mean_points_when_present": 8.1
+      }
+    },
+    "Top-10 holder concentration": {
+      "RUG": {
+        "present_in": "13/13",
+        "mean_points_when_present": 1.5
+      },
+      "SURVIVOR": {
+        "present_in": "18/18",
+        "mean_points_when_present": 12.2
+      }
+    },
+    "Volume / liquidity (24h)": {
+      "RUG": {
+        "present_in": "1/13",
+        "mean_points_when_present": 0
+      },
+      "SURVIVOR": {
+        "present_in": "18/18",
+        "mean_points_when_present": 0
+      }
+    }
+  },
+  "unscored": [],
+  "rows": [
+    {
+      "label": "RUG",
+      "mint": "3HRM6oxGbqBcRhfumRxTx8i1B7GGbAtTN9PawpqYfVz6",
+      "expected_symbol": "meme",
+      "symbol": "meme",
+      "score": 52,
+      "verdict": "AVOID",
+      "structural_points": 25,
+      "checks": {
+        "Mint authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Freeze authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "UNKNOWN",
+          "points": 5
+        },
+        "Liquidity vs FDV": {
+          "verdict": "UNKNOWN",
+          "points": 12
+        },
+        "GT Score band": {
+          "verdict": "WARN",
+          "points": 15
+        },
+        "Top-10 holder concentration": {
+          "verdict": "PASS",
+          "points": 0
+        }
+      },
+      "unverified": [
+        "Pool liquidity (no pools returned with the token).",
+        "Mint authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Freeze authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Honeypot flag (CoinGecko did not report yes/no for this token).",
+        "Developer holding (not reported in token info).",
+        "Liquidity-vs-FDV check (FDV not reported).",
+        "Volume/liquidity check (24h volume or pool liquidity not reported).",
+        "Comparables band (too few liquid trending peers returned)."
+      ]
+    },
+    {
+      "label": "RUG",
+      "mint": "7CLMr7bPb8ybG1N9dzKtqWTdpZvufrPV2zE6mKih8B9Y",
+      "expected_symbol": "Chick",
+      "symbol": "Chick",
+      "score": 52,
+      "verdict": "AVOID",
+      "structural_points": 25,
+      "checks": {
+        "Mint authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Freeze authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "UNKNOWN",
+          "points": 5
+        },
+        "Liquidity vs FDV": {
+          "verdict": "UNKNOWN",
+          "points": 12
+        },
+        "GT Score band": {
+          "verdict": "WARN",
+          "points": 15
+        },
+        "Top-10 holder concentration": {
+          "verdict": "PASS",
+          "points": 0
+        }
+      },
+      "unverified": [
+        "Pool liquidity (no pools returned with the token).",
+        "Mint authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Freeze authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Honeypot flag (CoinGecko did not report yes/no for this token).",
+        "Developer holding (not reported in token info).",
+        "Liquidity-vs-FDV check (FDV not reported).",
+        "Volume/liquidity check (24h volume or pool liquidity not reported).",
+        "Comparables band (too few liquid trending peers returned)."
+      ]
+    },
+    {
+      "label": "RUG",
+      "mint": "3aa5fCtZvyZ4p3bQuCQ8uG5Do4vZ3YXgSSXiZ8guRSsF",
+      "expected_symbol": "Bottom",
+      "symbol": "Bottom",
+      "score": 52,
+      "verdict": "AVOID",
+      "structural_points": 25,
+      "checks": {
+        "Mint authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Freeze authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "UNKNOWN",
+          "points": 5
+        },
+        "Liquidity vs FDV": {
+          "verdict": "UNKNOWN",
+          "points": 12
+        },
+        "GT Score band": {
+          "verdict": "WARN",
+          "points": 15
+        },
+        "Top-10 holder concentration": {
+          "verdict": "PASS",
+          "points": 0
+        }
+      },
+      "unverified": [
+        "Pool liquidity (no pools returned with the token).",
+        "Mint authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Freeze authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Honeypot flag (CoinGecko did not report yes/no for this token).",
+        "Developer holding (not reported in token info).",
+        "Liquidity-vs-FDV check (FDV not reported).",
+        "Volume/liquidity check (24h volume or pool liquidity not reported).",
+        "Comparables band (too few liquid trending peers returned)."
+      ]
+    },
+    {
+      "label": "RUG",
+      "mint": "AHaiWBfFf8tQo2XuRMZkhqbzMhjbzd6aM9DJrVsd9CNg",
+      "expected_symbol": "BackBid",
+      "symbol": "BackBid",
+      "score": 52,
+      "verdict": "AVOID",
+      "structural_points": 25,
+      "checks": {
+        "Mint authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Freeze authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "UNKNOWN",
+          "points": 5
+        },
+        "Liquidity vs FDV": {
+          "verdict": "UNKNOWN",
+          "points": 12
+        },
+        "GT Score band": {
+          "verdict": "WARN",
+          "points": 15
+        },
+        "Top-10 holder concentration": {
+          "verdict": "PASS",
+          "points": 0
+        }
+      },
+      "unverified": [
+        "Pool liquidity (no pools returned with the token).",
+        "Mint authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Freeze authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Honeypot flag (CoinGecko did not report yes/no for this token).",
+        "Developer holding (not reported in token info).",
+        "Liquidity-vs-FDV check (FDV not reported).",
+        "Volume/liquidity check (24h volume or pool liquidity not reported).",
+        "Comparables band (too few liquid trending peers returned)."
+      ]
+    },
+    {
+      "label": "RUG",
+      "mint": "4mUFuV9dhkpCkUviYG5XX7pPTaso2GKaHsGZSvWMZzSj",
+      "expected_symbol": "CALM",
+      "symbol": "CALM",
+      "score": 52,
+      "verdict": "AVOID",
+      "structural_points": 25,
+      "checks": {
+        "Mint authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Freeze authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "UNKNOWN",
+          "points": 5
+        },
+        "Liquidity vs FDV": {
+          "verdict": "UNKNOWN",
+          "points": 12
+        },
+        "GT Score band": {
+          "verdict": "WARN",
+          "points": 15
+        },
+        "Top-10 holder concentration": {
+          "verdict": "PASS",
+          "points": 0
+        }
+      },
+      "unverified": [
+        "Pool liquidity (no pools returned with the token).",
+        "Mint authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Freeze authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Honeypot flag (CoinGecko did not report yes/no for this token).",
+        "Developer holding (not reported in token info).",
+        "Liquidity-vs-FDV check (FDV not reported).",
+        "Volume/liquidity check (24h volume or pool liquidity not reported).",
+        "Comparables band (too few liquid trending peers returned)."
+      ]
+    },
+    {
+      "label": "RUG",
+      "mint": "GKbfJaec5FseBLw3A33euKhWnnJ9ZYrYM52H3GyjQWRM",
+      "expected_symbol": "Joe",
+      "symbol": "Joe",
+      "score": 52,
+      "verdict": "AVOID",
+      "structural_points": 25,
+      "checks": {
+        "Mint authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Freeze authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "UNKNOWN",
+          "points": 5
+        },
+        "Liquidity vs FDV": {
+          "verdict": "UNKNOWN",
+          "points": 12
+        },
+        "GT Score band": {
+          "verdict": "WARN",
+          "points": 15
+        },
+        "Top-10 holder concentration": {
+          "verdict": "PASS",
+          "points": 0
+        }
+      },
+      "unverified": [
+        "Pool liquidity (no pools returned with the token).",
+        "Mint authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Freeze authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Honeypot flag (CoinGecko did not report yes/no for this token).",
+        "Developer holding (not reported in token info).",
+        "Liquidity-vs-FDV check (FDV not reported).",
+        "Volume/liquidity check (24h volume or pool liquidity not reported).",
+        "Comparables band (too few liquid trending peers returned)."
+      ]
+    },
+    {
+      "label": "RUG",
+      "mint": "ErLduUBhjuAjSh5guS758tmMsFEduftR68fZ6tNQB1G4",
+      "expected_symbol": "DOGE (impostor)",
+      "symbol": "DOGE",
+      "score": 52,
+      "verdict": "AVOID",
+      "structural_points": 25,
+      "checks": {
+        "Mint authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Freeze authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "UNKNOWN",
+          "points": 5
+        },
+        "Liquidity vs FDV": {
+          "verdict": "UNKNOWN",
+          "points": 12
+        },
+        "GT Score band": {
+          "verdict": "WARN",
+          "points": 15
+        },
+        "Top-10 holder concentration": {
+          "verdict": "PASS",
+          "points": 0
+        }
+      },
+      "unverified": [
+        "Pool liquidity (no pools returned with the token).",
+        "Mint authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Freeze authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Honeypot flag (CoinGecko did not report yes/no for this token).",
+        "Developer holding (not reported in token info).",
+        "Liquidity-vs-FDV check (FDV not reported).",
+        "Volume/liquidity check (24h volume or pool liquidity not reported).",
+        "Comparables band (too few liquid trending peers returned)."
+      ]
+    },
+    {
+      "label": "RUG",
+      "mint": "3k9uJjCRUyALKp6WPgypvxYShbwDD9SQEBLmiQskvnrs",
+      "expected_symbol": "BUTTHOLE",
+      "symbol": "BUTTHOLE",
+      "score": 52,
+      "verdict": "AVOID",
+      "structural_points": 25,
+      "checks": {
+        "Mint authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Freeze authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "UNKNOWN",
+          "points": 5
+        },
+        "Liquidity vs FDV": {
+          "verdict": "UNKNOWN",
+          "points": 12
+        },
+        "GT Score band": {
+          "verdict": "WARN",
+          "points": 15
+        },
+        "Top-10 holder concentration": {
+          "verdict": "PASS",
+          "points": 0
+        }
+      },
+      "unverified": [
+        "Pool liquidity (no pools returned with the token).",
+        "Mint authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Freeze authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Honeypot flag (CoinGecko did not report yes/no for this token).",
+        "Developer holding (not reported in token info).",
+        "Liquidity-vs-FDV check (FDV not reported).",
+        "Volume/liquidity check (24h volume or pool liquidity not reported).",
+        "Comparables band (too few liquid trending peers returned)."
+      ]
+    },
+    {
+      "label": "RUG",
+      "mint": "DougHrb6UfH9FLnnk1ifRY7QzdMhHS5ZbWkCKFhJcmpQ",
+      "expected_symbol": "RICH",
+      "symbol": "RICH",
+      "score": 52,
+      "verdict": "AVOID",
+      "structural_points": 25,
+      "checks": {
+        "Mint authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Freeze authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "UNKNOWN",
+          "points": 5
+        },
+        "Liquidity vs FDV": {
+          "verdict": "UNKNOWN",
+          "points": 12
+        },
+        "GT Score band": {
+          "verdict": "WARN",
+          "points": 15
+        },
+        "Top-10 holder concentration": {
+          "verdict": "PASS",
+          "points": 0
+        }
+      },
+      "unverified": [
+        "Pool liquidity (no pools returned with the token).",
+        "Mint authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Freeze authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Honeypot flag (CoinGecko did not report yes/no for this token).",
+        "Developer holding (not reported in token info).",
+        "Liquidity-vs-FDV check (FDV not reported).",
+        "Volume/liquidity check (24h volume or pool liquidity not reported).",
+        "Comparables band (too few liquid trending peers returned)."
+      ]
+    },
+    {
+      "label": "RUG",
+      "mint": "5AGqjehz2GcEcZMxgc7W4sVneXiacpe9gAv9BnuSZsLm",
+      "expected_symbol": "Memecoin",
+      "symbol": "Memecoin",
+      "score": 52,
+      "verdict": "AVOID",
+      "structural_points": 25,
+      "checks": {
+        "Mint authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Freeze authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "UNKNOWN",
+          "points": 5
+        },
+        "Liquidity vs FDV": {
+          "verdict": "UNKNOWN",
+          "points": 12
+        },
+        "GT Score band": {
+          "verdict": "WARN",
+          "points": 15
+        },
+        "Top-10 holder concentration": {
+          "verdict": "PASS",
+          "points": 0
+        }
+      },
+      "unverified": [
+        "Pool liquidity (no pools returned with the token).",
+        "Mint authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Freeze authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Honeypot flag (CoinGecko did not report yes/no for this token).",
+        "Developer holding (not reported in token info).",
+        "Liquidity-vs-FDV check (FDV not reported).",
+        "Volume/liquidity check (24h volume or pool liquidity not reported).",
+        "Comparables band (too few liquid trending peers returned)."
+      ]
+    },
+    {
+      "label": "RUG",
+      "mint": "HQwR7ppoiaQMaaW6aBD2RjRd1scWCtNwUTxP6tCrSp4M",
+      "expected_symbol": "meme (2)",
+      "symbol": "meme",
+      "score": 52,
+      "verdict": "AVOID",
+      "structural_points": 25,
+      "checks": {
+        "Mint authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Freeze authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "UNKNOWN",
+          "points": 5
+        },
+        "Liquidity vs FDV": {
+          "verdict": "UNKNOWN",
+          "points": 12
+        },
+        "GT Score band": {
+          "verdict": "WARN",
+          "points": 15
+        },
+        "Top-10 holder concentration": {
+          "verdict": "PASS",
+          "points": 0
+        }
+      },
+      "unverified": [
+        "Pool liquidity (no pools returned with the token).",
+        "Mint authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Freeze authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Honeypot flag (CoinGecko did not report yes/no for this token).",
+        "Developer holding (not reported in token info).",
+        "Liquidity-vs-FDV check (FDV not reported).",
+        "Volume/liquidity check (24h volume or pool liquidity not reported).",
+        "Comparables band (too few liquid trending peers returned)."
+      ]
+    },
+    {
+      "label": "RUG",
+      "mint": "7LcVxkpBbV3AC79MSNx8kMSw2gGocTiRMfwt2FoW7NFM",
+      "expected_symbol": "Memecoin (2)",
+      "symbol": "Memecoin",
+      "score": 52,
+      "verdict": "AVOID",
+      "structural_points": 25,
+      "checks": {
+        "Mint authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Freeze authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "UNKNOWN",
+          "points": 5
+        },
+        "Liquidity vs FDV": {
+          "verdict": "UNKNOWN",
+          "points": 12
+        },
+        "GT Score band": {
+          "verdict": "WARN",
+          "points": 15
+        },
+        "Top-10 holder concentration": {
+          "verdict": "PASS",
+          "points": 0
+        }
+      },
+      "unverified": [
+        "Pool liquidity (no pools returned with the token).",
+        "Mint authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Freeze authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Honeypot flag (CoinGecko did not report yes/no for this token).",
+        "Developer holding (not reported in token info).",
+        "Liquidity-vs-FDV check (FDV not reported).",
+        "Volume/liquidity check (24h volume or pool liquidity not reported).",
+        "Comparables band (too few liquid trending peers returned)."
+      ]
+    },
+    {
+      "label": "RUG",
+      "mint": "3BKCGZiqz81G42CEDY9Kaivxh1Xo8agxu3Qp6pB9C7w4",
+      "expected_symbol": "LMAO (dev dump)",
+      "symbol": "LMAO",
+      "score": 67,
+      "verdict": "AVOID",
+      "structural_points": 35,
+      "checks": {
+        "Mint authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Freeze authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "WARN",
+          "points": 15
+        },
+        "Liquidity vs FDV": {
+          "verdict": "FAIL",
+          "points": 25
+        },
+        "Volume / liquidity (24h)": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "GT Score band": {
+          "verdict": "WARN",
+          "points": 7
+        },
+        "Top-10 holder concentration": {
+          "verdict": "FAIL",
+          "points": 20
+        }
+      },
+      "unverified": [
+        "Honeypot flag (CoinGecko did not report yes/no for this token)."
+      ]
+    },
+    {
+      "label": "SURVIVOR",
+      "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+      "expected_symbol": "SPCX",
+      "symbol": "SPCX",
+      "score": 60,
+      "verdict": "AVOID",
+      "structural_points": 60,
+      "checks": {
+        "Mint authority": {
+          "verdict": "FAIL",
+          "points": 25
+        },
+        "Freeze authority": {
+          "verdict": "FAIL",
+          "points": 25
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Liquidity vs FDV": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Volume / liquidity (24h)": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "GT Score band": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Top-10 holder concentration": {
+          "verdict": "WARN",
+          "points": 10
+        }
+      },
+      "unverified": [
+        "Honeypot flag (CoinGecko did not report yes/no for this token)."
+      ]
+    },
+    {
+      "label": "SURVIVOR",
+      "mint": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
+      "expected_symbol": "CASH",
+      "symbol": "CASH",
+      "score": 47,
+      "verdict": "WATCH",
+      "structural_points": 35,
+      "checks": {
+        "Mint authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Freeze authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "UNKNOWN",
+          "points": 5
+        },
+        "Liquidity vs FDV": {
+          "verdict": "WARN",
+          "points": 12
+        },
+        "Volume / liquidity (24h)": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "GT Score band": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Top-10 holder concentration": {
+          "verdict": "WARN",
+          "points": 10
+        }
+      },
+      "unverified": [
+        "Mint authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Freeze authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Honeypot flag (CoinGecko did not report yes/no for this token).",
+        "Developer holding (not reported in token info)."
+      ]
+    },
+    {
+      "label": "SURVIVOR",
+      "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "expected_symbol": "RAY",
+      "symbol": "RAY",
+      "score": 22,
+      "verdict": "RESEARCH",
+      "structural_points": 10,
+      "checks": {
+        "Mint authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Freeze authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Liquidity vs FDV": {
+          "verdict": "WARN",
+          "points": 12
+        },
+        "Volume / liquidity (24h)": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "GT Score band": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Top-10 holder concentration": {
+          "verdict": "WARN",
+          "points": 10
+        }
+      },
+      "unverified": [
+        "Honeypot flag (CoinGecko did not report yes/no for this token)."
+      ]
+    },
+    {
+      "label": "SURVIVOR",
+      "mint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+      "expected_symbol": "WETH",
+      "symbol": "WETH",
+      "score": 47,
+      "verdict": "WATCH",
+      "structural_points": 35,
+      "checks": {
+        "Mint authority": {
+          "verdict": "FAIL",
+          "points": 25
+        },
+        "Freeze authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Liquidity vs FDV": {
+          "verdict": "WARN",
+          "points": 12
+        },
+        "Volume / liquidity (24h)": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "GT Score band": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Top-10 holder concentration": {
+          "verdict": "WARN",
+          "points": 10
+        }
+      },
+      "unverified": [
+        "Honeypot flag (CoinGecko did not report yes/no for this token)."
+      ]
+    },
+    {
+      "label": "SURVIVOR",
+      "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+      "expected_symbol": "CARDS",
+      "symbol": "CARDS",
+      "score": 32,
+      "verdict": "WATCH",
+      "structural_points": 20,
+      "checks": {
+        "Mint authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Freeze authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Liquidity vs FDV": {
+          "verdict": "WARN",
+          "points": 12
+        },
+        "Volume / liquidity (24h)": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "GT Score band": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Top-10 holder concentration": {
+          "verdict": "FAIL",
+          "points": 20
+        }
+      },
+      "unverified": [
+        "Honeypot flag (CoinGecko did not report yes/no for this token)."
+      ]
+    },
+    {
+      "label": "SURVIVOR",
+      "mint": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+      "expected_symbol": "CATE",
+      "symbol": "CATE",
+      "score": 12,
+      "verdict": "RESEARCH",
+      "structural_points": 0,
+      "checks": {
+        "Mint authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Freeze authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Liquidity vs FDV": {
+          "verdict": "WARN",
+          "points": 12
+        },
+        "Volume / liquidity (24h)": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "GT Score band": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Top-10 holder concentration": {
+          "verdict": "PASS",
+          "points": 0
+        }
+      },
+      "unverified": [
+        "Honeypot flag (CoinGecko did not report yes/no for this token)."
+      ]
+    },
+    {
+      "label": "SURVIVOR",
+      "mint": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m",
+      "expected_symbol": "MPLX",
+      "symbol": "MPLX",
+      "score": 57,
+      "verdict": "AVOID",
+      "structural_points": 45,
+      "checks": {
+        "Mint authority": {
+          "verdict": "FAIL",
+          "points": 25
+        },
+        "Freeze authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Liquidity vs FDV": {
+          "verdict": "WARN",
+          "points": 12
+        },
+        "Volume / liquidity (24h)": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "GT Score band": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Top-10 holder concentration": {
+          "verdict": "FAIL",
+          "points": 20
+        }
+      },
+      "unverified": [
+        "Honeypot flag (CoinGecko did not report yes/no for this token)."
+      ]
+    },
+    {
+      "label": "SURVIVOR",
+      "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+      "expected_symbol": "USELESS",
+      "symbol": "USELESS",
+      "score": 22,
+      "verdict": "RESEARCH",
+      "structural_points": 10,
+      "checks": {
+        "Mint authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Freeze authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Liquidity vs FDV": {
+          "verdict": "WARN",
+          "points": 12
+        },
+        "Volume / liquidity (24h)": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "GT Score band": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Top-10 holder concentration": {
+          "verdict": "WARN",
+          "points": 10
+        }
+      },
+      "unverified": [
+        "Honeypot flag (CoinGecko did not report yes/no for this token)."
+      ]
+    },
+    {
+      "label": "SURVIVOR",
+      "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+      "expected_symbol": "KMNO",
+      "symbol": "KMNO",
+      "score": 37,
+      "verdict": "WATCH",
+      "structural_points": 25,
+      "checks": {
+        "Mint authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Freeze authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "UNKNOWN",
+          "points": 5
+        },
+        "Liquidity vs FDV": {
+          "verdict": "WARN",
+          "points": 12
+        },
+        "Volume / liquidity (24h)": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "GT Score band": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Top-10 holder concentration": {
+          "verdict": "FAIL",
+          "points": 20
+        }
+      },
+      "unverified": [
+        "Honeypot flag (CoinGecko did not report yes/no for this token).",
+        "Developer holding (not reported in token info)."
+      ]
+    },
+    {
+      "label": "SURVIVOR",
+      "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+      "expected_symbol": "ZEC",
+      "symbol": "ZEC",
+      "score": 50,
+      "verdict": "AVOID",
+      "structural_points": 35,
+      "checks": {
+        "Mint authority": {
+          "verdict": "FAIL",
+          "points": 25
+        },
+        "Freeze authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Liquidity vs FDV": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Volume / liquidity (24h)": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "GT Score band": {
+          "verdict": "WARN",
+          "points": 15
+        },
+        "Top-10 holder concentration": {
+          "verdict": "WARN",
+          "points": 10
+        }
+      },
+      "unverified": [
+        "Honeypot flag (CoinGecko did not report yes/no for this token)."
+      ]
+    },
+    {
+      "label": "SURVIVOR",
+      "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+      "expected_symbol": "TRUMP",
+      "symbol": "TRUMP",
+      "score": 22,
+      "verdict": "RESEARCH",
+      "structural_points": 10,
+      "checks": {
+        "Mint authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Freeze authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Liquidity vs FDV": {
+          "verdict": "WARN",
+          "points": 12
+        },
+        "Volume / liquidity (24h)": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "GT Score band": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Top-10 holder concentration": {
+          "verdict": "WARN",
+          "points": 10
+        }
+      },
+      "unverified": [
+        "Honeypot flag (CoinGecko did not report yes/no for this token)."
+      ]
+    },
+    {
+      "label": "SURVIVOR",
+      "mint": "G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG",
+      "expected_symbol": "BIRB",
+      "symbol": "BIRB",
+      "score": 45,
+      "verdict": "WATCH",
+      "structural_points": 20,
+      "checks": {
+        "Mint authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Freeze authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Liquidity vs FDV": {
+          "verdict": "FAIL",
+          "points": 25
+        },
+        "Volume / liquidity (24h)": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "GT Score band": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Top-10 holder concentration": {
+          "verdict": "FAIL",
+          "points": 20
+        }
+      },
+      "unverified": [
+        "Honeypot flag (CoinGecko did not report yes/no for this token)."
+      ]
+    },
+    {
+      "label": "SURVIVOR",
+      "mint": "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
+      "expected_symbol": "TROLL",
+      "symbol": "TROLL",
+      "score": 0,
+      "verdict": "RESEARCH",
+      "structural_points": 0,
+      "checks": {
+        "Mint authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Freeze authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Liquidity vs FDV": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Volume / liquidity (24h)": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "GT Score band": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Top-10 holder concentration": {
+          "verdict": "PASS",
+          "points": 0
+        }
+      },
+      "unverified": [
+        "Honeypot flag (CoinGecko did not report yes/no for this token)."
+      ]
+    },
+    {
+      "label": "SURVIVOR",
+      "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
+      "expected_symbol": "MEW",
+      "symbol": "MEW",
+      "score": 22,
+      "verdict": "RESEARCH",
+      "structural_points": 15,
+      "checks": {
+        "Mint authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Freeze authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "UNKNOWN",
+          "points": 5
+        },
+        "Liquidity vs FDV": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Volume / liquidity (24h)": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "GT Score band": {
+          "verdict": "WARN",
+          "points": 7
+        },
+        "Top-10 holder concentration": {
+          "verdict": "WARN",
+          "points": 10
+        }
+      },
+      "unverified": [
+        "Honeypot flag (CoinGecko did not report yes/no for this token).",
+        "Developer holding (not reported in token info)."
+      ]
+    },
+    {
+      "label": "SURVIVOR",
+      "mint": "CWZ6BsdnjkDVTGkmL6bGbJXXig6ceef12KvyGQW14cMt",
+      "expected_symbol": "ANTFUN",
+      "symbol": "ANTFUN",
+      "score": 35,
+      "verdict": "WATCH",
+      "structural_points": 35,
+      "checks": {
+        "Mint authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Freeze authority": {
+          "verdict": "UNKNOWN",
+          "points": 10
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "UNKNOWN",
+          "points": 5
+        },
+        "Liquidity vs FDV": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Volume / liquidity (24h)": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "GT Score band": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Top-10 holder concentration": {
+          "verdict": "WARN",
+          "points": 10
+        }
+      },
+      "unverified": [
+        "Mint authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Freeze authority (field missing or unrecognised in token info \u2014 could not verify it is revoked).",
+        "Honeypot flag (CoinGecko did not report yes/no for this token).",
+        "Developer holding (not reported in token info)."
+      ]
+    },
+    {
+      "label": "SURVIVOR",
+      "mint": "JuprjznTrTSp2UFa3ZBUFgwdAmtZCq4MQCwysN55USD",
+      "expected_symbol": "JupUSD",
+      "symbol": "JupUSD",
+      "score": 70,
+      "verdict": "AVOID",
+      "structural_points": 70,
+      "checks": {
+        "Mint authority": {
+          "verdict": "FAIL",
+          "points": 25
+        },
+        "Freeze authority": {
+          "verdict": "FAIL",
+          "points": 25
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Liquidity vs FDV": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Volume / liquidity (24h)": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "GT Score band": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Top-10 holder concentration": {
+          "verdict": "FAIL",
+          "points": 20
+        }
+      },
+      "unverified": [
+        "Honeypot flag (CoinGecko did not report yes/no for this token)."
+      ]
+    },
+    {
+      "label": "SURVIVOR",
+      "mint": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+      "expected_symbol": "BOME",
+      "symbol": "BOME",
+      "score": 20,
+      "verdict": "RESEARCH",
+      "structural_points": 20,
+      "checks": {
+        "Mint authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Freeze authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Liquidity vs FDV": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Volume / liquidity (24h)": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "GT Score band": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Top-10 holder concentration": {
+          "verdict": "FAIL",
+          "points": 20
+        }
+      },
+      "unverified": [
+        "Honeypot flag (CoinGecko did not report yes/no for this token)."
+      ]
+    },
+    {
+      "label": "SURVIVOR",
+      "mint": "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump",
+      "expected_symbol": "VINE",
+      "symbol": "VINE",
+      "score": 10,
+      "verdict": "RESEARCH",
+      "structural_points": 10,
+      "checks": {
+        "Mint authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Freeze authority": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Honeypot flag": {
+          "verdict": "UNKNOWN",
+          "points": 0
+        },
+        "Developer holding": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Liquidity vs FDV": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Volume / liquidity (24h)": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "GT Score band": {
+          "verdict": "PASS",
+          "points": 0
+        },
+        "Top-10 holder concentration": {
+          "verdict": "WARN",
+          "points": 10
+        }
+      },
+      "unverified": [
+        "Honeypot flag (CoinGecko did not report yes/no for this token)."
+      ]
+    }
+  ]
+}

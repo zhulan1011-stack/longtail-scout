@@ -1,0 +1,126 @@
+{
+  "mint": "So11111111111111111111111111111111111111112",
+  "name": "Wrapped SOL",
+  "symbol": "SOL",
+  "sample_data": false,
+  "verdict": "RESEARCH \u2014 no structural red flag found",
+  "risk_score": 10,
+  "facts": [
+    {
+      "label": "Price",
+      "value": "$58.07",
+      "source": "GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112 .data.attributes.price_usd"
+    },
+    {
+      "label": "FDV",
+      "value": "$815.11M",
+      "source": "GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112 .data.attributes.fdv_usd"
+    },
+    {
+      "label": "Market cap",
+      "value": "$817.22M",
+      "source": "GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112 .data.attributes.market_cap_usd"
+    },
+    {
+      "label": "24h volume",
+      "value": "$2.08B",
+      "source": "GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112 .data.attributes.volume_usd.h24"
+    },
+    {
+      "label": "24h price change",
+      "value": "-4.8%",
+      "source": "GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112?include=top_pools .included[deepest].attributes.price_change_percentage.h24"
+    },
+    {
+      "label": "Deepest pool liquidity",
+      "value": "$1.85B",
+      "source": "GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112?include=top_pools .included[].attributes.reserve_in_usd (max)"
+    },
+    {
+      "label": "Total pool reserves (all pools)",
+      "value": "$15.66B",
+      "source": "GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112 .data.attributes.total_reserve_in_usd"
+    },
+    {
+      "label": "GT Score",
+      "value": "90/100",
+      "source": "GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info .data.attributes.gt_score"
+    },
+    {
+      "label": "Honeypot flag",
+      "value": "unknown \u2014 not verified",
+      "source": "GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info .data.attributes.is_honeypot"
+    },
+    {
+      "label": "Holder count",
+      "value": "3,918,645",
+      "source": "GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info .data.attributes.holders.count"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Mint authority",
+      "verdict": "PASS",
+      "points": 0,
+      "detail": "revoked / not set (API reports \"no\")",
+      "source": "GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info .data.attributes.mint_authority"
+    },
+    {
+      "name": "Freeze authority",
+      "verdict": "PASS",
+      "points": 0,
+      "detail": "revoked / not set (API reports \"no\")",
+      "source": "GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info .data.attributes.freeze_authority"
+    },
+    {
+      "name": "Liquidity vs FDV",
+      "verdict": "PASS",
+      "points": 0,
+      "detail": "onchain pool reserves hold 1921.8% of FDV \u2014 DEX exit depth is adequate relative to valuation",
+      "source": "derived: total_reserve_in_usd / fdv_usd (both above)"
+    },
+    {
+      "name": "Volume / liquidity (24h)",
+      "verdict": "PASS",
+      "points": 0,
+      "detail": "1.1x turnover \u2014 within normal range",
+      "source": "derived: volume_usd.h24 / reserve_in_usd"
+    },
+    {
+      "name": "GT Score band",
+      "verdict": "PASS",
+      "points": 0,
+      "detail": "90/100",
+      "source": "GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info .data.attributes.gt_score"
+    },
+    {
+      "name": "Top-10 holder concentration",
+      "verdict": "WARN",
+      "points": 10,
+      "detail": "top 10 wallets hold 59.7% of supply (2 of the top 10 are labelled pool/exchange wallets); capped at WARN for 100k+ holders (treasury/vesting likely in top 10)",
+      "source": "GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/top_holders"
+    }
+  ],
+  "comparables": {
+    "peers": 20,
+    "median_multiple": 13.7,
+    "p25_multiple": 5.62,
+    "p75_multiple": 26.73,
+    "implied_fdv_band_usd": [
+      10417597652,
+      49514716165
+    ],
+    "implied_fdv_median_usd": 25382325848,
+    "actual_fdv_usd": 815113795.216132,
+    "source": "GET /onchain/networks/solana/trending_pools .data[].attributes.{fdv_usd,reserve_in_usd}"
+  },
+  "unverified": [
+    "Honeypot flag (CoinGecko did not report yes/no for this token)."
+  ],
+  "endpoints_used": [
+    "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112?include=top_pools",
+    "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info",
+    "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/top_holders",
+    "/onchain/networks/solana/trending_pools"
+  ]
+}

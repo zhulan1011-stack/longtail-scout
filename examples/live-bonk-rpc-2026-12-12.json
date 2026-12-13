@@ -1,0 +1,171 @@
+{
+  "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "name": "Bonk",
+  "symbol": "Bonk",
+  "sample_data": false,
+  "verdict": "WATCH \u2014 research further",
+  "risk_score": 29,
+  "facts": [
+    {
+      "label": "Price",
+      "value": "$0.000001911",
+      "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 .data.attributes.price_usd"
+    },
+    {
+      "label": "FDV",
+      "value": "$168.18M",
+      "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 .data.attributes.fdv_usd"
+    },
+    {
+      "label": "Market cap",
+      "value": "$168.18M",
+      "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 .data.attributes.market_cap_usd"
+    },
+    {
+      "label": "24h volume",
+      "value": "$250.2K",
+      "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 .data.attributes.volume_usd.h24"
+    },
+    {
+      "label": "24h price change",
+      "value": "+3.3%",
+      "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include=top_pools .included[deepest].attributes.price_change_percentage.h24"
+    },
+    {
+      "label": "Deepest pool liquidity",
+      "value": "$192.4K",
+      "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include=top_pools .included[].attributes.reserve_in_usd (max)"
+    },
+    {
+      "label": "Total pool reserves (all pools)",
+      "value": "$1.30M",
+      "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 .data.attributes.total_reserve_in_usd"
+    },
+    {
+      "label": "GT Score",
+      "value": "55/100",
+      "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.gt_score"
+    },
+    {
+      "label": "Honeypot flag",
+      "value": "not reported (unknown)",
+      "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.is_honeypot"
+    },
+    {
+      "label": "Holder count",
+      "value": "1,015,288",
+      "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.holders.count"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Mint authority",
+      "verdict": "PASS",
+      "points": 0,
+      "detail": "revoked / not set \u2014 CoinGecko confirms no live authority",
+      "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.mint_authority"
+    },
+    {
+      "name": "Freeze authority",
+      "verdict": "PASS",
+      "points": 0,
+      "detail": "revoked / not set \u2014 CoinGecko confirms no live authority",
+      "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.freeze_authority"
+    },
+    {
+      "name": "On-chain authority verification",
+      "verdict": "PASS",
+      "points": 0,
+      "detail": "AGREE \u2014 Solana RPC confirms CoinGecko (mint authority: CoinGecko revoked vs on-chain revoked; freeze authority: CoinGecko revoked vs on-chain revoked); SPL Token, slot 480500936",
+      "source": "Solana RPC getAccountInfo (jsonParsed) .result.value.data.parsed.info.{mintAuthority,freezeAuthority}"
+    },
+    {
+      "name": "Honeypot flag",
+      "verdict": "UNKNOWN",
+      "points": 0,
+      "detail": "CoinGecko did not report yes/no for this token \u2014 not scored and not assumed safe; verify sellability yourself",
+      "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.is_honeypot"
+    },
+    {
+      "name": "Developer holding",
+      "verdict": "PASS",
+      "points": 0,
+      "detail": "developer wallet holds 0.00% of supply",
+      "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.developer_holding_percentage"
+    },
+    {
+      "name": "Liquidity vs FDV",
+      "verdict": "WARN",
+      "points": 12,
+      "detail": "onchain pool reserves hold 0.8% of FDV \u2014 DEX exit depth is thin relative to valuation; capped at WARN because market cap > $100M and CEX liquidity is not in onchain reserves",
+      "source": "derived: total_reserve_in_usd / fdv_usd (both above)"
+    },
+    {
+      "name": "Volume / liquidity (24h)",
+      "verdict": "PASS",
+      "points": 0,
+      "detail": "1.3x turnover \u2014 within normal range",
+      "source": "derived: volume_usd.h24 / reserve_in_usd"
+    },
+    {
+      "name": "GT Score band",
+      "verdict": "WARN",
+      "points": 7,
+      "detail": "55/100",
+      "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info .data.attributes.gt_score"
+    },
+    {
+      "name": "Top-10 holder concentration",
+      "verdict": "WARN",
+      "points": 10,
+      "detail": "top 10 wallets hold 40.4% of supply (1 of the top 10 are labelled pool/exchange wallets)",
+      "source": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders"
+    }
+  ],
+  "comparables": {
+    "peers": 20,
+    "median_multiple": 6.73,
+    "p25_multiple": 4.16,
+    "p75_multiple": 14.33,
+    "implied_fdv_band_usd": [
+      799706,
+      2757616
+    ],
+    "implied_fdv_median_usd": 1293889,
+    "actual_fdv_usd": 168183458.164761,
+    "source": "GET /onchain/networks/solana/trending_pools .data[].attributes.{fdv_usd,reserve_in_usd}"
+  },
+  "unverified": [
+    "Honeypot flag (CoinGecko did not report yes/no for this token)."
+  ],
+  "onchain_verification": {
+    "outcome": "AGREE",
+    "authorities": {
+      "mint_authority": {
+        "coingecko_live": false,
+        "rpc_live": false,
+        "rpc_authority": null,
+        "outcome": "AGREE"
+      },
+      "freeze_authority": {
+        "coingecko_live": false,
+        "rpc_live": false,
+        "rpc_authority": null,
+        "outcome": "AGREE"
+      }
+    },
+    "program": "SPL Token",
+    "slot": 480500936,
+    "supply": "8799425371964076662",
+    "decimals": 5,
+    "rpc_url": "https://api.mainnet-beta.solana.com",
+    "source": "Solana RPC getAccountInfo (jsonParsed) .result.value.data.parsed.info.{mintAuthority,freezeAuthority}"
+  },
+  "endpoints_used": [
+    "/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include=top_pools",
+    "/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info",
+    "/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders",
+    "/onchain/networks/solana/trending_pools"
+  ],
+  "solana_explorer": "https://explorer.solana.com/address/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+}

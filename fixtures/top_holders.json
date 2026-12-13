@@ -1,0 +1,78 @@
+{
+ "Samp1eHea1thyToken1111111111111111111111111": {
+  "data": {
+   "attributes": {
+    "holders": [
+     {
+      "percentage": "6.1"
+     },
+     {
+      "percentage": "4.2"
+     },
+     {
+      "percentage": "3.8"
+     },
+     {
+      "percentage": "3.1"
+     },
+     {
+      "percentage": "2.9"
+     },
+     {
+      "percentage": "2.4"
+     },
+     {
+      "percentage": "2.1"
+     },
+     {
+      "percentage": "1.9"
+     },
+     {
+      "percentage": "1.7"
+     },
+     {
+      "percentage": "1.5"
+     }
+    ]
+   }
+  }
+ },
+ "Samp1eRiskyToken111111111111111111111111111": {
+  "data": {
+   "attributes": {
+    "holders": [
+     {
+      "percentage": "28.4"
+     },
+     {
+      "percentage": "17.2"
+     },
+     {
+      "percentage": "9.6"
+     },
+     {
+      "percentage": "6.1"
+     },
+     {
+      "percentage": "4.0"
+     },
+     {
+      "percentage": "2.2"
+     },
+     {
+      "percentage": "1.4"
+     },
+     {
+      "percentage": "0.9"
+     },
+     {
+      "percentage": "0.7"
+     },
+     {
+      "percentage": "0.5"
+     }
+    ]
+   }
+  }
+ }
+}

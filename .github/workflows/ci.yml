@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # Stdlib-only project: no install step, tests need no API key/network.
+      - name: Unit tests
+        run: python -m unittest discover -v
+      - name: Demo smoke test (fixtures, no key)
+        run: |
+          python src/agent.py demo > /tmp/demo-output.md
+          grep -q "SAMPLE DATA" /tmp/demo-output.md
+          grep -q "risk score 0/100" /tmp/demo-output.md
+          grep -q "risk score 100/100" /tmp/demo-output.md
+      - name: Dashboard smoke test (fixtures, no key)
+        run: |
+          python src/dashboard.py > /tmp/dashboard.html
+          grep -q "SAMPLE DATA" /tmp/dashboard.html
+      - name: Lint (ruff)
+        run: |
+          pip install ruff
+          ruff check src tests

@@ -1,0 +1,33 @@
+{
+  "data": {
+    "attributes": {
+      "balances": [
+        {
+          "symbol": "SOL",
+          "balance": "12.4",
+          "value_usd": "2480.00",
+          "h24_price_change_percentage": "+2.1%"
+        },
+        {
+          "symbol": "SHEALTH",
+          "balance": "5000",
+          "value_usd": "2100.00",
+          "h24_price_change_percentage": "+4.2%"
+        },
+        {
+          "symbol": "SRISKY",
+          "balance": "900000",
+          "value_usd": "2790.00",
+          "h24_price_change_percentage": "+182.0%"
+        },
+        {
+          "symbol": "SOL-lookalike",
+          "balance": "50",
+          "value_usd": null,
+          "h24_price_change_percentage": "n/a"
+        }
+      ],
+      "total_value_usd": "7370.0"
+    }
+  }
+}

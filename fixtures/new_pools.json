@@ -1,0 +1,43 @@
+{
+ "data": [
+  {
+   "type": "pool",
+   "attributes": {
+    "reserve_in_usd": "2600000"
+   },
+   "relationships": {
+    "base_token": {
+     "data": {
+      "id": "solana_Samp1eHea1thyToken1111111111111111111111111"
+     }
+    }
+   }
+  },
+  {
+   "type": "pool",
+   "attributes": {
+    "reserve_in_usd": "180000"
+   },
+   "relationships": {
+    "base_token": {
+     "data": {
+      "id": "solana_Samp1eRiskyToken111111111111111111111111111"
+     }
+    }
+   }
+  },
+  {
+   "type": "pool",
+   "attributes": {
+    "reserve_in_usd": "900"
+   },
+   "relationships": {
+    "base_token": {
+     "data": {
+      "id": "solana_Samp1eDust111111111111111111111111111111"
+     }
+    }
+   }
+  }
+ ]
+}
