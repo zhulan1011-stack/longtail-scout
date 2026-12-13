@@ -8,9 +8,10 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from test_agent import MINT, FakeCG  # noqa: E402
+
 import agent  # noqa: E402
 import mcp_server  # noqa: E402
-from test_agent import FakeCG, MINT, info_payload  # noqa: E402
 
 
 def rpc_info(mint_auth=None, freeze_auth=None, program="SPL Token"):

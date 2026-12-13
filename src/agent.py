@@ -64,6 +64,18 @@ class ScoutError(RuntimeError):
     """A user-facing failure: message is safe to print, exit code 1."""
 
 
+def _live_label(value):
+    if value:
+        return "live"
+    return "revoked" if value is False else "not reported"
+
+
+def _rpc_label(v):
+    if v.get("rpc_live"):
+        return "live (" + str(v.get("rpc_authority")) + ")"
+    return "revoked"
+
+
 def validate_address(value: str, kind: str = "mint") -> str:
     """Validate a Solana address/mint (base58, 32-44 chars) before any API call."""
     text = value.strip() if isinstance(value, str) else ""
@@ -706,7 +718,7 @@ def build_memo(cg: CoinGecko, mint: str, sample: bool = False,
             auth = memo.onchain["authorities"]
             detail_bits = "; ".join(
                 f"{k.replace('_', ' ')}: CoinGecko "
-                f"{'live' if v['coingecko_live'] else 'revoked' if v['coingecko_live'] is False else 'not reported'}"
+                f"{_live_label(v['coingecko_live'])}"
                 f" vs on-chain {'live' if v['rpc_live'] else 'revoked'}"
                 for k, v in auth.items())
             if outcome == "AGREE":
@@ -982,7 +994,7 @@ def render_markdown(m: Memo) -> str:
         for key, v in _dict(oc.get("authorities")).items():
             lines.append(
                 f"- {key.replace('_', ' ')}: on-chain "
-                f"{'live (' + str(v.get('rpc_authority')) + ')' if v.get('rpc_live') else 'revoked'}"
+                f"{_rpc_label(v)}"
                 f" — {v.get('outcome')}")
         lines.append(f"<sub>source: `{oc.get('source', '')}` via {oc.get('rpc_url', 'RPC')}</sub>")
     if m.comparables:

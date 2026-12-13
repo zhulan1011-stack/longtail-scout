@@ -26,7 +26,9 @@ assert.strictEqual(m.authorityLive("yes"), true);
 assert.strictEqual(m.authorityLive("SomeAuthorityAddress111111111111111"), true);
 assert.strictEqual(m.yesNo("unknown"), null);
 // parseMints dedupe/invalid/overflow
-const parsed = m.parseMints("DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263\nbad!\nDezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263");
+const parsed = m.parseMints(
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263\nbad!\n" +
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263");
 assert.strictEqual(parsed.mints.length, 1);
 assert.strictEqual(parsed.invalid.length, 1);
 // failure row must span exactly the 5 table columns
