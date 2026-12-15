@@ -1,11 +1,11 @@
 # LongTail Scout — submission package (sumo submits from his own account)
 
-- **Track:** AI Agents (primary) — also fits Analytics, Data & Media.
+- **Track:** AI Agents only — one project, one track. Built from scratch during the 1–15 Dec 2026 hackathon window; no pre-existing project.
 - **Deadline:** 15 Dec 2026, 23:59 UTC (= 16 Dec 06:59 WIB).
   **Internal target: submit 15 Dec by 18:00 WIB** — do not ride the deadline.
 - **Repo:** https://github.com/zhulan1011-stack/longtail-scout (public; push approved by sumo).
 - **Live demo:** https://zhulan1011-stack.github.io/longtail-scout/web/ (GitHub Pages, deployed by `.github/workflows/pages.yml` on push).
-- **Video:** ≤3 min. **Payout:** sumo's own Solana wallet (see reminder below).
+- **Video:** 2:04 with voiceover, real demo UI: https://x.com/Hendra_zhu93/status/2132729472747278635 **Payout:** sumo's own Solana wallet (see reminder below).
 
 ---
 
@@ -70,9 +70,11 @@ What it does:
   `compare_tokens`, `scan_new_pools`, `wallet_report` over stdio, same
   cited memos, key from environment only.
 
-CoinGecko API is the primary data source and drives every check: token market +
-top pools, token info, top holders, trending pools, new pools and wallet
-balances (full table in the README). Solana-native checks throughout
+CoinGecko API drives every market/token check: token market + top pools,
+token info, top holders, trending pools, new pools and wallet balances (full
+table in the README). Solana RPC is used only to independently verify
+mint/freeze authority against the mint account itself; it supplies no market
+figures. Solana-native checks throughout
 (mint/freeze authority, SPL holder concentration, DEX reserves).
 Read-only by design: it never signs, never trades, never moves funds.
 Python 3.11+ standard library only — judges can run the labelled SAMPLE demo
@@ -92,20 +94,18 @@ not financial advice. Methodology, the study, and the limitations are all
 documented in the README.
 
 Links to paste: repo https://github.com/zhulan1011-stack/longtail-scout ·
-live demo https://zhulan1011-stack.github.io/longtail-scout/web/ · video `[VIDEO URL — sumo uploads, paste here]`
+live demo https://zhulan1011-stack.github.io/longtail-scout/web/ · video https://x.com/Hendra_zhu93/status/2132729472747278635
 
 ---
 
 ## Track fit
 
-- **AI Agents (primary):** an autonomous agent loop — gather (6 CoinGecko
+- **AI Agents (the only track entered):** an autonomous agent loop — gather (6 CoinGecko
   endpoints) → check (structural rules) → compare (peer multiples) → write a
   grounded memo; `scan` mode runs it with no human input at all. Grounded-by-
   construction output (per-figure citations, explicit unknowns) is the
   differentiator vs. LLM-vibes token summaries.
-- **Analytics, Data & Media (secondary fit):** the same engine is a data
-  product — itemised risk scoring, calibrated comparables bands, wallet
-  exposure reporting, Markdown/JSON/HTML outputs.
+This project is entered in the AI Agents track only.
 
 ---
 
@@ -177,7 +177,7 @@ Never claim returns, safety, or "AI predicts". Tag only
 - [ ] GitHub Pages deploys automatically via `.github/workflows/pages.yml`
       (`configure-pages` with `enablement: true`); open https://zhulan1011-stack.github.io/longtail-scout/web/ in a fresh
       browser/phone; confirm samples load and live analysis works with a key
-- [ ] Take a true browser screenshot of `web/index.html`; add to README /
+- [x] Take true browser screenshots of `web/index.html`; added to README /
       submission gallery alongside the rendered assets
 - [ ] Confirm CI is green on the pushed repo (badge resolves)
 

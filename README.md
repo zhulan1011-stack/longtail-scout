@@ -21,25 +21,24 @@ could not be fetched is listed under **“Could not verify”**, never guessed.
 [How CoinGecko API is used](#how-coingecko-api-is-used) ·
 [How Solana is used](#how-solana-is-used)
 
-> The live-demo link above is the GitHub Pages URL for this repo; the
-> Pages workflow ([`.github/workflows/pages.yml`](.github/workflows/pages.yml))
-> enables Pages and deploys the repo root on push, so `/web/` serves the
-> dashboard. Until the first deploy lands, open
-> [`web/index.html`](web/index.html) locally — it is a single self-contained
-> file with bundled sample verdicts (no key needed) and a live analyzer that
-> uses **your own** CoinGecko key, in your browser only.
+> The live demo is deployed from this repo by the Pages workflow
+> ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)). You can also
+> open [`web/index.html`](web/index.html) locally — it is a single
+> self-contained file with bundled sample verdicts (no key needed) and a live
+> analyzer that uses **your own** CoinGecko key, in your browser only.
 
-Built for the **CoinGecko API × Superteam “Long Tail” hackathon**
-(AI Agents track; also fits Analytics, Data & Media), December 2026.
+Built from scratch during the **CoinGecko API × Superteam “Long Tail”
+hackathon** window (1–15 Dec 2026) for the **AI Agents track only** — one
+project, one track; no pre-existing project was entered.
 Read-only by design: **it never signs, never trades, never moves funds.**
 
 </div>
 
-![Real verdicts captured live on 11 Dec 2026: SOL 10 RESEARCH, JUP 22 RESEARCH, BONK 29 WATCH, USDC 32 WATCH](assets/screenshot-verdict-ledger.svg)
+![LongTail Scout live demo: token analyzer and sample verdicts SOL 10, JUP 22, BONK 29, USDC 32](assets/demo-analyzer-samples.png)
 
-<sub>Verdict ledger (SVG vector recreation) generated from the captured live
-memos in [`examples/`](examples/) (real CoinGecko data, 11 Dec 2026 — a
-snapshot, not current prices). See
+<sub>Real browser screenshot of the [live demo](https://zhulan1011-stack.github.io/longtail-scout/web/)
+(`web/index.html`), Demo samples tab. Sample verdicts are real CoinGecko data
+captured 11 Dec 2026 — a dated snapshot, not current prices. See
 [Screenshot provenance](#screenshot-provenance).</sub>
 
 ## The 10-second pitch
@@ -82,11 +81,12 @@ brand-new pools (risk 5/100 each), and a read-only `wallet` exposure report.
 See [`examples/live-scan.md`](examples/live-scan.md) and
 [`examples/live-wallet.md`](examples/live-wallet.md).
 
-![Live BONK memo: WATCH 29/100, itemised checks, Verified on-chain AGREE](assets/screenshot-live-bonk-memo.svg)
+![LongTail Scout demo showing the BONK memo: WATCH 29/100 with itemised risk checks](assets/demo-bonk-memo.png)
 
-<sub>SVG vector recreation rendered from the captured live memo
-[`examples/live-bonk-rpc-2026-12-12.md`](examples/live-bonk-rpc-2026-12-12.md)
-(12 Dec 2026, incl. Solana RPC authority verification).</sub>
+<sub>Real browser screenshot of the live demo with the BONK sample memo open
+(real CoinGecko data captured 11 Dec 2026). The 12 Dec capture with Solana RPC
+authority verification is in
+[`examples/live-bonk-rpc-2026-12-12.md`](examples/live-bonk-rpc-2026-12-12.md).</sub>
 
 ## Judges: 60-second verification
 
@@ -111,7 +111,11 @@ scoring **0/100 RESEARCH** and a risky one scoring **100/100 AVOID**, so both
 ends of the scale are visible in one run. Output:
 [`examples/demo-output.md`](examples/demo-output.md).
 
-![Terminal excerpt of the demo: SAMPLE healthy token 0/100 RESEARCH, risky token 100/100 AVOID](assets/screenshot-demo-terminal.svg)
+![LongTail Scout demo methodology and limits section](assets/demo-methodology.png)
+
+<sub>Real browser screenshot of the live demo's Methodology & limits section,
+including the separation-study AUC before/after the missing-data fix
+(0.75 → 0.84, post-outcome and in-sample — not a predictive backtest).</sub>
 
 ### 2. Live CLI — with your CoinGecko key
 
@@ -161,8 +165,11 @@ python3 src/dashboard.py --live <MINT> <MINT> > examples/dashboard-live.html
 
 ## How CoinGecko API is used
 
-CoinGecko onchain data is the product’s **only** data source and drives every
-check and number. Six endpoints, all Solana-scoped:
+CoinGecko onchain data drives every market/token check and number in the
+memo. Six endpoints, all Solana-scoped. The one non-CoinGecko input is Solana
+RPC, used only to independently verify mint/freeze authority against the
+mint account itself (see [How Solana is used](#how-solana-is-used)) — it never
+supplies market figures:
 
 | Need | Endpoint | Fields that drive the memo |
 |---|---|---|
@@ -272,7 +279,7 @@ flowchart LR
 | [`tests/`](tests/) | 88 stdlib `unittest` tests: parsers, scoring, UNKNOWN degradation, comparables, RPC verification, MCP wrapper, web parity, error paths |
 | [`src/mcp_server.py`](src/mcp_server.py) | Thin MCP stdio wrapper: `analyze_token`, `compare_tokens`, `scan_new_pools`, `wallet_report` — same cited memos, key from env only |
 | [`examples/`](examples/) | Captured real outputs from 11 Dec 2026 (live memos, scan, wallet, dashboards) + demo output |
-| [`assets/`](assets/) | Logo and README ledger images as SVG (see provenance note below) |
+| [`assets/`](assets/) | Logo and real browser screenshots of the live demo (see provenance note below) |
 | [`docs/`](docs/) | Submission package, audit, spec/design notes |
 
 ## Scoring methodology
@@ -373,18 +380,16 @@ degradation, comparables maths, scan/wallet rendering and CLI error paths.
 
 ## Screenshot provenance
 
-The build VM has no browser, so the images above are **ledger-style SVG
-vector recreations rendered from real outputs**, not browser captures — each
-image says so in its footer: the verdict ledger is generated from the captured
-live JSON in [`examples/`](examples/) (11 Dec 2026), the BONK memo sheet from
-[`examples/live-bonk-rpc-2026-12-12.md`](examples/live-bonk-rpc-2026-12-12.md)
-(12 Dec 2026, incl. Verified on-chain AGREE), and the terminal sheet excerpts
-`python3 src/agent.py demo` stdout (labelled SAMPLE fixtures, 0 vs 100). The
-original PIL-rendered PNG/GIF versions are kept locally as provenance and are
-not part of the published repo; the SVGs above are the repo versions (pure
-shapes/text, no embedded raster). A true browser screenshot of
-[`web/index.html`](web/index.html) will replace / join them once the Pages
-demo is live. Details: [`assets/README.md`](assets/README.md).
+The three images above are **real browser screenshots of the live demo**
+([`web/index.html`](web/index.html), the same file GitHub Pages serves),
+captured headlessly at 1280px wide on 15 Dec 2026: the analyzer with the Demo
+samples tab, the BONK sample memo (WATCH 29/100), and the Methodology & limits
+section. The verdicts inside them are the bundled sample memos — real
+CoinGecko data captured 11 Dec 2026, labelled SAMPLE in the UI, not current
+prices. No API key appears in any screenshot (the key field is empty).
+Earlier ledger-style SVG recreations of the captured outputs are kept in
+[`assets/`](assets/) as provenance; details in
+[`assets/README.md`](assets/README.md).
 
 ## Repo layout
 
@@ -396,21 +401,22 @@ longtail-scout/
 ├── pyproject.toml             # ruff config (stdlib-only; nothing to install)
 ├── src/
 │   ├── agent.py               # agent: client, checks, comparables, CLI
-│   └── dashboard.py           # static HTML memo rendering
+│   ├── dashboard.py           # static HTML memo rendering
+│   └── mcp_server.py          # MCP stdio wrapper (4 tools)
 ├── web/index.html             # interactive dashboard (single file)
 ├── fixtures/                  # SAMPLE API-shaped responses for demo mode
 ├── examples/                  # captured live outputs (11 Dec 2026) + demo
-├── tests/                     # 70 unit tests (agent + web analyzer)
+├── tests/                     # 88 unit tests (agent + web analyzer + MCP)
 ├── index.html                 # redirect to web/ (GitHub Pages root)
-├── assets/                    # logo.svg + ledger images (SVG)
+├── assets/                    # logo.svg + real demo screenshots (PNG)
 ├── docs/                      # SUBMISSION.md, audit, spec/design
 └── .github/workflows/        # ci.yml (tests + smoke + lint) · pages.yml (Pages deploy)
 ```
 
 ## Roadmap
 
-Post-hackathon, in rough priority order (none of this is in the submission
-build — the memo above is what exists today):
+Post-hackathon, in rough priority order (the MCP server above already ships
+in this build; the items below are future work, not in the submission):
 
 1. **Calibration study** — label historical Solana launches (rugged / illiquid
    / survived) and fit thresholds/points against outcomes; publish the
@@ -419,8 +425,8 @@ build — the memo above is what exists today):
    (not just top-10), deployer history, transfer-fee / Token-2022 extensions.
 3. **Watch mode** — re-memo a watchlist on a schedule and diff verdicts
    (authority changes, liquidity drains) with alerts.
-4. **Agent surfaces** — MCP server / Agent Skill wrapper so other agents can
-   call the memo as a tool; Telegram bot for paste-a-mint memos.
+4. **More agent surfaces** — Agent Skill wrapper and a Telegram bot for
+   paste-a-mint memos (the MCP server already ships; see above).
 5. **Multi-chain** — same grounded-memo contract on other CoinGecko onchain
    networks, with chain-native authority equivalents.
 
@@ -431,6 +437,7 @@ build — the memo above is what exists today):
   attributed in every memo, dashboard and this README per CoinGecko brand
   guidelines. LongTail Scout is an independent hackathon project, not
   affiliated with or endorsed by CoinGecko or Superteam.
-- Built during the CoinGecko API × Superteam “Long Tail” hackathon window
-  (from 11 Dec 2026); sample fixtures are fictional tokens, and the 11 Dec
-  verdicts are dated snapshots, not live prices.
+- Built from scratch during the CoinGecko API × Superteam “Long Tail”
+  hackathon window (1–15 Dec 2026; first live captures 11 Dec) for the AI
+  Agents track only — no pre-existing project. Sample fixtures are fictional
+  tokens, and the 11 Dec verdicts are dated snapshots, not live prices.
